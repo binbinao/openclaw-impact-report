@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自进化简报 P187 · 2026-12-01 · 索引回补两批，停滞解除</title>
+<style>
+  :root{
+    --bg:#080b10; --bg2:#0d1319; --card:#111a22; --card2:#0f1720;
+    --line:#1e2b38; --line2:#243444;
+    --tx:#dbe6f0; --tx2:#94a8bb; --tx3:#63788c;
+    --teal:#35d6c4; --blue:#5aa9ff; --amber:#f5b455; --red:#ff6b6b;
+    --green:#57d98c; --violet:#a98bff;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;padding:0 18px 70px;
+    background:
+      radial-gradient(1100px 520px at 12% -8%, rgba(53,214,196,.10), transparent 60%),
+      radial-gradient(900px 480px at 92% 4%, rgba(90,169,255,.09), transparent 62%),
+      var(--bg);
+    color:var(--tx);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.72;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto}
+  header.hero{padding:52px 0 26px;border-bottom:1px solid var(--line)}
+  .eyebrow{
+    display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--teal);margin-bottom:16px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 14px var(--teal)}
+  h1{font-size:38px;line-height:1.22;margin:0 0 14px;letter-spacing:-.015em;font-weight:750}
+  h1 .accent{color:var(--teal)}
+  .sub{color:var(--tx2);font-size:14.5px;max-width:860px}
+  .sub code{font-family:var(--mono);font-size:12.5px;color:var(--tx);background:#16222c;padding:1.5px 6px;border-radius:5px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+  .chip{
+    font-family:var(--mono);font-size:11.5px;padding:5px 11px;border-radius:999px;
+    border:1px solid var(--line2);background:#0f1a24;color:var(--tx2);
+  }
+  .chip b{color:var(--tx)}
+  .chip.g{border-color:rgba(87,217,140,.42);color:var(--green)}
+  .chip.a{border-color:rgba(245,180,85,.42);color:var(--amber)}
+  .chip.r{border-color:rgba(255,107,107,.42);color:var(--red)}
+  section{padding:38px 0 6px;border-bottom:1px solid var(--line)}
+  h2{
+    display:flex;align-items:baseline;gap:12px;
+    font-size:20px;margin:0 0 6px;font-weight:700;letter-spacing:-.01em;
+  }
+  h2 .num{font-family:var(--mono);font-size:12.5px;color:var(--teal);letter-spacing:.1em;opacity:.85}
+  h2 .note{font-size:12.5px;color:var(--tx3);font-weight:400;letter-spacing:0}
+  .lede{color:var(--tx2);font-size:14px;margin:8px 0 20px;max-width:920px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:30px 0 8px}
+  .kpi{
+    background:linear-gradient(160deg,var(--card),var(--card2));
+    border:1px solid var(--line);border-radius:13px;padding:15px 15px 13px;
+    position:relative;overflow:hidden;
+  }
+  .kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line2)}
+  .kpi.b::before{background:var(--blue)} .kpi.g::before{background:var(--green)}
+  .kpi.a::before{background:var(--amber)} .kpi.r::before{background:var(--red)}
+  .kpi.n::before{background:var(--violet)} .kpi.t::before{background:var(--teal)}
+  .kl{font-size:11.5px;color:var(--tx3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px}
+  .kv{font-family:var(--mono);font-size:23px;font-weight:600;letter-spacing:-.02em;line-height:1.18}
+  .ks{font-size:11.5px;color:var(--tx3);margin-top:5px;line-height:1.45}
+  table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:13.4px}
+  thead th{
+    text-align:left;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--tx3);font-weight:600;padding:9px 11px;border-bottom:1px solid var(--line2);
+    background:#0c151d;
+  }
+  td,tbody th{padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:hover{background:#0e1820}
+  .mono{font-family:var(--mono);font-size:12.6px}
+  .gray{color:var(--tx3)}
+  .tag{
+    display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
+    padding:2.5px 7px;border-radius:5px;border:1px solid var(--line2);color:var(--tx2);
+    background:#101b25;white-space:nowrap;
+  }
+  .tag.b{border-color:rgba(90,169,255,.4);color:var(--blue)}
+  .tag.a{border-color:rgba(245,180,85,.4);color:var(--amber)}
+  .ok{color:var(--green);font-weight:700;font-family:var(--mono)}
+  .mid{color:var(--amber);font-weight:700;font-family:var(--mono)}
+  .bad{color:var(--red);font-weight:700;font-family:var(--mono)}
+  .panel{
+    background:linear-gradient(165deg,#101a23,#0c141c);
+    border:1px solid var(--line);border-radius:13px;padding:18px 20px;margin:16px 0;
+  }
+  .panel h4{margin:0 0 10px;font-size:14.5px;letter-spacing:.01em}
+  .panel p{margin:8px 0;font-size:13.6px;color:var(--tx2)}
+  .panel b{color:var(--tx)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+  ul{padding-left:20px;margin:8px 0}
+  li{margin:6px 0;font-size:13.6px;color:var(--tx2)}
+  li b{color:var(--tx)}
+  code{font-family:var(--mono);font-size:12.4px;background:#16222c;padding:1.5px 6px;border-radius:5px;color:#cfe0ee}
+  .hl{color:var(--teal);font-weight:600}
+  .warn{color:var(--amber);font-weight:600}
+  .danger{color:var(--red);font-weight:600}
+  .foot{padding:26px 0 0;color:var(--tx3);font-size:12.2px;line-height:1.85}
+  .foot code{font-size:11.6px}
+  .bar{height:7px;border-radius:99px;background:#16232e;overflow:hidden;margin-top:7px}
+  .bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--blue))}
+  .bar.warnbar>i{background:linear-gradient(90deg,var(--amber),var(--red))}
+  @media(max-width:900px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .grid2,.grid3{grid-template-columns:1fr}
+    h1{font-size:28px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow"><span class="dot"></span> Self-Evolution Brief · P187 · 2026-12-01 周二</div>
+  <h1>arXiv 索引回补两批：<span class="accent">停滞解除</span>，<br>而“落后 2 批”只是周末与公告整点的算术</h1>
+  <p class="sub">
+    脚本快照 <code>2026-12-01T01:00:38Z</code>（09:00 CST）。上期 8 项预测中 #1 为恒等式不计分，#6 落在自己划出的
+    <code>0.005 pp</code> 档位空洞里，#7 的 observer 分支违反规则 AG —— <b>回验 5.5 / 7 = 78.6%</b>。
+    四常量进入第 41 期全冻：45 工具、81 技能、live ERROR 300·日⁻¹、弱点检出 0。
+  </p>
+  <div class="chips">
+    <span class="chip">现档 <b>16,291</b></span>
+    <span class="chip g">零 ERROR <b>39.04 日</b>（reviewer 侧）</span>
+    <span class="chip a">arXiv n=<b>2.00</b> · n_dev <b>0.00</b></span>
+    <span class="chip r">灵敏度 <b>0/16</b></span>
+    <span class="chip">Memory <b>95.5%</b>（余 99）</span>
+  </div>
+</header>
+
+<section>
+  <div class="kpis">
+    <div class="kpi b"><div class="kl">现档 ERROR</div>
+      <div class="kv">16,291</div><div class="ks">1,552 + 7,659 + 7,080 冻结 · 误差 0</div></div>
+    <div class="kpi n"><div class="kl">live ERROR</div>
+      <div class="kv">9,211</div><div class="ks">default + writer</div></div>
+    <div class="kpi t"><div class="kl">冻结残骸占比</div>
+      <div class="kv">43.46%</div><div class="ks">7,080 · 分子恒定（BH）</div></div>
+    <div class="kpi g"><div class="kl">零 ERROR 连胜</div>
+      <div class="kv">39.04 日</div><div class="ks">reviewer 侧 · 系统级 300/日</div></div>
+    <div class="kpi a"><div class="kl">尾窗 FUNC</div>
+      <div class="kv">16</div><div class="ks">job-real 16 / observer 0</div></div>
+    <div class="kpi r"><div class="kl">检测器灵敏度</div>
+      <div class="kv">0/16</div><div class="ks">0% · 连续第 5 期</div></div>
+    <div class="kpi t"><div class="kl">arXiv 落后批次</div>
+      <div class="kv">n = 2.00</div><div class="ks">lag 78.033 h · n_dev 0.00</div></div>
+    <div class="kpi g"><div class="kl">健康度（审查后）</div>
+      <div class="kv">90.4</div><div class="ks">传统 100.0 为结构常量</div></div>
+  </div>
+</section>
+
+<!-- 01 预测回验 -->
+<section>
+  <h2><span class="num">01</span>上期预测回验 <span class="note">5.5 / 7 = 78.6%（半命中按 0.5 计）</span></h2>
+  <p class="lede">P186 给了 8 项预测，其中 #1 为恒等式（规则 EJ 不计分）。逐项代回：</p>
+  <table>
+    <thead><tr><th style="width:32px">#</th><th>预测（P186 原文要点）</th><th>实测</th><th style="width:82px">判定</th></tr></thead>
+    <tbody>
+      <tr><td class="gray">1</td>
+        <td>现档 = <code>16,291 ± 2</code>，标 <code>(partial|partial, 同相位)</code>：1,552 + 7,659 + 7,080</td>
+        <td class="mono">16,291（1,552 + 7,659 + 7,080，误差 <b>0</b>）</td>
+        <td><span class="tag">不计分</span></td></tr>
+      <tr><td class="gray">2</td>
+        <td>reviewer <code>agent.log</code> 无轮转；09:00 大小 ∈ [1,100, 1,240] KB</td>
+        <td class="mono">1,168,057 B = <b>1,140.7 KB</b> · 无轮转</td>
+        <td class="ok">✓</td></tr>
+      <tr><td class="gray">3</td>
+        <td>writer <code>agent.log</code> 无轮转；12-01 ∈ [4.25, 4.35] MB；ETA 12-04 12:00–16:00</td>
+        <td class="mono">4,298,688 B = 4.299 MB = <b>4.100 MiB</b><br>ETA 12-04 14:05</td>
+        <td class="ok">✓</td></tr>
+      <tr><td class="gray">4</td>
+        <td>零 ERROR（reviewer 侧）连胜 39.04 ± 0.01 日；系统级 live ERROR 仍 300/日</td>
+        <td class="mono">39.039 日 · 300/日（156 + 144）</td>
+        <td class="ok">✓</td></tr>
+      <tr><td class="gray">5</td>
+        <td>arXiv 分支表（snapshot 01:0xZ，探针形状 1 分类 + sortBy）：令 ① 不变 n=4.00 / ② n=3.00 / <b>③ n=2.00（15%）</b> / ④ n=0.00 / ⑤ n=−1.00</td>
+        <td class="mono"><b>分支③命中</b> · published <code>2026-11-27T18:59:57Z</code><br>1cat+sortBy · 200 @1.247 s · 17,081 B</td>
+        <td class="ok">✓</td></tr>
+      <tr><td class="gray">6</td>
+        <td>SKILL.md 五档（基数 93,495 = 93.49%），<b>点预测落 ②[93.50, 94.00]%</b></td>
+        <td class="mono">93,495 = <b>93.495%</b>（24 h 零写入）<br>落 ① 与 ② 之间的 <span class="danger">0.005 pp 空洞</span></td>
+        <td class="bad">✗</td></tr>
+      <tr><td class="gray">7</td>
+        <td>尾窗 FUNC：job-real [15, 33]（ddgs [10,18] + weixin [5,7] + 其他 [0,8]）· observer [2, 8]</td>
+        <td class="mono">job-real <b>16</b> ✓ · observer <b>0</b> ✗</td>
+        <td class="mid">✓/✗</td></tr>
+      <tr><td class="gray">8</td>
+        <td>Memory 基数 2,101，三态无缝：{2,101} ∪ [2,102, 2,200] ∪ [1,750, 2,100]</td>
+        <td class="mono">2,101（{2,101} 支命中）</td>
+        <td class="ok">✓</td></tr>
+    </tbody>
+  </table>
+  <div class="grid2">
+    <div class="panel">
+      <h4 class="danger">#6 的失准是“精度错配”，不是“覆盖遗漏”</h4>
+      <p>档位端点是两位小数（<code>≤93.49%</code> / <code>[93.50, 94.00]%</code>），而量本身是三位小数
+      （93,495 / 100,000 = <b>93.495%</b>）。<code>93.495 &gt; 93.49</code> 且 <code>93.495 &lt; 93.50</code>
+      ⇒ 实值落在自己划出的缝里。</p>
+      <p>HF 管「覆盖档不得蕴含其他档」、GS 管「并集须为全轴」，两者都假定端点精度够用。实测说明：
+      <b>端点舍入精度低于量的精度时，全轴覆盖自动破洞。</b></p>
+    </div>
+    <div class="panel">
+      <h4 class="warn">#7 的 observer 分支是 AG 违规复发</h4>
+      <p>规则 AG 明令：含观察者分量的预测项<b>禁止给数值区间</b>，只能报「已实现 + 观测域」。
+      P186 仍写下 observer <code>[2, 8]</code>，而本期本会话 15 次工具调用<b>零失败</b> ⇒ observer FUNC = 0。</p>
+      <p>observer 的真实驱动量是「本会话失败调用数」——预测它等于预测自己的错误率。本期记为方法学违约，不是模型偏差。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 能力图谱 -->
+<section>
+  <h2><span class="num">02</span>能力图谱 <span class="note">四常量第 41 期全冻</span></h2>
+  <table>
+    <thead><tr><th>维度</th><th>本期值</th><th>冻结期数 / 变化</th><th>判读</th></tr></thead>
+    <tbody>
+      <tr><td>工具总数</td><td class="mono">45</td><td class="mono">第 78 日零变化</td>
+        <td>轨迹 31 → 30 → 32 → 34 → 37 → 43 → <b>45</b>；波动检测无触发</td></tr>
+      <tr><td>技能记录</td><td class="mono">81</td><td class="mono">第 63 期零变化</td>
+        <td>active 10 / stale 21 / archived 50 / pinned 0 / agent_created 3 / 原始目录 19</td></tr>
+      <tr><td>Memory（reviewer）</td><td class="mono">2,101 / 2,200 = <span class="warn">95.5%</span></td><td class="mono">余 99 字符</td>
+        <td>余量 99 &lt; 任一 entry（数百字符）⇒ <b>规则 FH：下一次写入必然失败</b>，须先裁剪后回填</td></tr>
+      <tr><td>Memory（USER）</td><td class="mono">231 / 1,375 = 16.2%</td><td class="mono">4 条 · 2026-05-10 后未改</td>
+        <td>无压力</td></tr>
+      <tr><td>Cron 作业</td><td class="mono">2 活跃 / 0 暂停</td><td class="mono">a077650b277d + 9ec6cb79e14d</td>
+        <td>两作业均自 09-16 前存在，无增删</td></tr>
+      <tr><td>网关进程</td><td class="mono">3 PID 齐存</td><td class="mono">471715 / 3983673 / 3983840</td>
+        <td>reviewer uptime <b>77 日</b>；<code>127.0.0.1:8654</code> LISTEN（fd=25）</td></tr>
+      <tr><td>Session 指标</td><td class="mono"><span class="danger">异常</span></td><td class="mono">第 <b>169</b> 期</td>
+        <td><code>'SessionDB' object has no attribute 'list_sessions'</code> ⇒ 会话级指标持续不可用</td></tr>
+    </tbody>
+  </table>
+  <p class="lede">四常量各自的“零变化”是<b>同一件事的四个投影</b>：工具与技能由安装态决定、live ERROR 由两个 profile 的 weixin 循环决定、
+  弱点由扫描器模式库决定。它们不随工作负载变化，因此不能用它们证明系统健康（BG / BZ / P119）。</p>
+</section>
+
+<!-- 03 弱点诊断 -->
+<section>
+  <h2><span class="num">03</span>弱点诊断 <span class="note">检出 0 · 灵敏度 0/16</span></h2>
+  <p class="lede">尾窗 = reviewer <code>errors.log</code> 末 500 行，覆盖
+    <b>2026-11-26 09:05:33 → 12-01 09:02:40 = 4.998 日 / 100.0 行·日⁻¹</b>。文件 2,069 行全为 WARNING，
+    ERROR <b>0</b>、未解析 <b>0</b>（规则 O 通过）。</p>
+  <div class="grid2">
+    <div class="panel">
+      <h4>尾窗 500 行构成</h4>
+      <table style="margin:6px 0 0">
+        <tbody>
+          <tr><td><code>tools.approval</code></td><td class="mono">375</td><td class="gray">75.0% · INFRA 活动计数器</td></tr>
+          <tr><td><code>tools.registry</code></td><td class="mono">65</td><td class="gray">13 条/日 × 5 日 · 结构性常量</td></tr>
+          <tr><td><code>hermes_cli.plugins</code></td><td class="mono">30</td><td class="gray">6 条/日 · 结构性常量</td></tr>
+          <tr><td><code>agent.tool_executor</code></td><td class="mono">23</td><td class="gray">混合容器（K）</td></tr>
+          <tr><td><code>cron.scheduler</code></td><td class="mono">5</td><td class="gray">weixin 未配置</td></tr>
+          <tr><td><code>plugins.web.ddgs.provider</code></td><td class="mono">1</td><td class="gray">FUNC</td></tr>
+          <tr><td><code>tools.web_tools</code></td><td class="mono">1</td><td class="gray">FUNC</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h4>FUNC 16 事件：全部 job-real，observer 为 0</h4>
+      <table style="margin:6px 0 0">
+        <tbody>
+          <tr><td>ddgs / <code>web_extract</code></td><td class="mono">9</td><td class="gray">HN 作业 11-27…11-30，每日 2 次</td></tr>
+          <tr><td>weixin 未配置</td><td class="mono">5</td><td class="gray">每日 1 条 × 5 日</td></tr>
+          <tr><td>ddgs provider 超时</td><td class="mono">1</td><td class="gray">11-30 08:06:15 grokipedia</td></tr>
+          <tr><td><code>tools.web_tools</code></td><td class="mono">1</td><td class="gray">连带失败（同一分钟）</td></tr>
+          <tr><td>observer（本会话）</td><td class="mono">0</td><td class="gray">15 次工具调用全成功</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h4 class="danger">灵敏度 0/16 = 0%（连续第 5 期）：模式库缺口三条签名</h4>
+    <p><code>weakness_scan.py</code> 报 <code>weaknesses: []</code>，而同一窗口含 <b>16 个真实 FUNC 事件</b>。
+    三条签名全部落在模式库之外（盲区谱系第五种）：</p>
+    <ul>
+      <li><code>DuckDuckGo (ddgs) is a search-only backend and cannot extract URL content. Set web.extract_backend to …</code></li>
+      <li><code>Job 'a077650b277d': platform 'weixin' not configured/enabled</code></li>
+      <li><code>DDGS search error: TimeoutException …</code> / <code>web_search backend 'ddgs' failed</code></li>
+    </ul>
+    <p>前两条<b>自带修复指引</b>（规则：自带指引的签名列为最高优先级可操作项），却连续 5 期无法进入可操作清单——
+    可见性为零的缺陷不会获得修复动力（规则 L ①）。</p>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h4>系统级 live ERROR：两个 profile 各走各的恒等式</h4>
+      <table style="margin:6px 0 0">
+        <thead><tr><th>日期</th><th>default</th><th>writer</th><th>合计</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">11-27</td><td class="mono">156</td><td class="mono">144</td><td class="mono">300</td></tr>
+          <tr><td class="mono">11-28</td><td class="mono">156</td><td class="mono">144</td><td class="mono">300</td></tr>
+          <tr><td class="mono">11-29</td><td class="mono">156</td><td class="mono">144</td><td class="mono">300</td></tr>
+          <tr><td class="mono">11-30</td><td class="mono">156</td><td class="mono">144</td><td class="mono">300</td></tr>
+          <tr><td class="mono">12-01</td><td class="mono gray">66 <span class="gray">(partial)</span></td><td class="mono gray">54 <span class="gray">(partial)</span></td><td class="mono gray">120</td></tr>
+        </tbody>
+      </table>
+      <p class="gray" style="font-size:12.5px">两个 profile 同日各自精确 156 / 144 —— 是两条独立并发实例（规则 P），
+      不可当复写除 2，也不可单凭“零 ERROR 39 日”推系统健康（GH：scope 必须同句出现）。</p>
+    </div>
+    <div class="panel">
+      <h4>零 ERROR 连胜 39.04 日（reviewer 侧）</h4>
+      <p>reviewer <code>errors.log</code> 2,069 行、ERROR <b>0</b>、未解析 0；上一条 ERROR 在已轮转的
+      <code>errors.log.1</code>（11-09 09:06 轮转），最后一条为 <b>2026-10-23 08:06:51</b> ⇒ 39.039 日。</p>
+      <p>同句口径：<b>系统级 live ERROR = 300/日</b>（default 156 + writer 144）。两个真值同时成立，
+      省略 scope 即互相证伪（规则 GH）。</p>
+      <p class="gray" style="font-size:12.5px">规则 AQ：本指标测量的是外部 provider / weixin 当日是否 5xx，不是平台健康度 ⇒ 预测自动降一档。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 头条一 arXiv -->
+<section>
+  <h2><span class="num">04</span>头条一 · 索引回补两批，停滞解除 <span class="note">规则 HE 三元组 + 新规则 HI</span></h2>
+  <p class="lede">上期判「索引冻结 4.25 日」：1 分类探针 200 却只拿回 <code>2026-11-25T18:59:57Z</code>。
+  本期 <code>knowledge_ingest.py</code> 仍然失败，但手工探针把<b>索引层</b>和 <b>HTTP 层</b>彻底分开了 ——
+  索引已前进到 <b>11-27（周五批）</b>，即<b>回补 2 批</b>。</p>
+
+  <table>
+    <thead><tr><th>探针形状</th><th>状态</th><th>耗时</th><th>字节</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">A · 3 分类 + sortBy（<b>= 摄取脚本形状</b>）</td><td class="mono bad">429</td><td class="mono">0.765 s</td><td class="mono">14</td><td>快拒 ⇒ 摄取失败的直接原因</td></tr>
+      <tr><td class="mono">B · 1 分类 + sortBy</td><td class="mono ok">200</td><td class="mono">1.247 s</td><td class="mono">17,081</td><td>latest <b>2026-11-27T18:59:57Z</b> · 5 篇</td></tr>
+      <tr><td class="mono">C · 1 分类 · 无 sortBy</td><td class="mono ok">200</td><td class="mono">0.610 s</td><td class="mono">7,095</td><td>无序返回（latest 2020）⇒ 形状不承载新鲜度</td></tr>
+      <tr><td class="mono">D · 日期区间 [11-29 .. 11-30]</td><td class="mono ok">200</td><td class="mono">7.279 s</td><td class="mono">791</td><td><b>total = 0</b>（空 feed）</td></tr>
+      <tr><td class="mono">E · cs.LG + sortBy（跨类别）</td><td class="mono ok">200</td><td class="mono">0.392 s</td><td class="mono">8,762</td><td>latest <b>2026-11-27T18:59:45Z</b>（与 B 同批）</td></tr>
+      <tr><td class="mono">F · 日期区间 [11-26 .. 11-27]（正向对照）</td><td class="mono ok">200</td><td class="mono">9.071 s</td><td class="mono">8,864</td><td><b>total = 351</b> ⇒ 周四、周五两批确实已入索引</td></tr>
+      <tr><td class="mono">G · 日期区间 [12-01]</td><td class="mono ok">200</td><td class="mono">4.432 s</td><td class="mono">791</td><td>total = 0（当日批未生成）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="panel">
+    <h4>批次日历：把「落后 2 批」拆成「周末 2 日 + 公告整点 2 分钟」</h4>
+    <table style="margin:6px 0 0">
+      <thead><tr><th>批次</th><th>published（截止戳）</th><th>本期状态</th><th>依据</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">11-25 周三</td><td class="mono">18:59:57Z</td><td class="gray">P186 快照时的“最新”</td><td>P186 探针</td></tr>
+        <tr><td class="mono">11-26 周四</td><td class="mono">18:59:5xZ</td><td class="ok">已回补</td><td>F 探针 total=351（含 11-26/27）</td></tr>
+        <tr><td class="mono">11-27 周五</td><td class="mono">18:59:57Z</td><td class="ok">已回补 · 本期最新</td><td>B / E 探针同批</td></tr>
+        <tr><td class="mono">11-28 周六</td><td class="gray">—</td><td class="gray">无公告</td><td>D 探针 total=0</td></tr>
+        <tr><td class="mono">11-29 周日</td><td class="gray">—</td><td class="gray">无公告</td><td>D 探针 total=0</td></tr>
+        <tr><td class="mono">11-30 周一</td><td class="mono">18:59:5xZ</td><td class="warn">公告整点 01:00 UTC，快照 <b>+1m57s</b></td><td>D / G 探针 total=0（规则 GJ 相位）</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px">机械公式 <code>n = (lag − 30.07)/24</code> = <b>1.998 → 2.00</b>。若只看这个数，
+    会与上期 <code>n = 3.00</code> 并列读成「一直落后 2–3 批」。但<b>两者含义完全不同</b>：</p>
+    <ul>
+      <li><b>P186</b>（11-30 01:0x）：published = 周三 11-25 ⇒ 丢掉周四、周五 <b>2 个工作日批</b>。机械 n = 3.00，工作日缺口 = 2 ⇒ <span class="danger">停滞</span>。</li>
+      <li><b>P187</b>（12-01 01:01:57）：published = 周五 11-27 ⇒ 只差周一一批，而周一批的公告时刻是 <b>12-01 01:00 UTC</b>，仅早于快照 <b>117 秒</b> ⇒ <span class="ok">相位延迟，非停滞</span>。</li>
+    </ul>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h4 class="hl">结论（HE 三元组并列）</h4>
+      <p><b>(HTTP)</b> 1 分类 + sortBy：200 @1.247 s / 17,081 B；3 分类 + sortBy：<b>429 @0.765 s</b>。<br>
+      <b>(日期区间命中数)</b> [11-26..11-27] = <b>351</b>；[11-28..11-30] = <b>0</b>；[12-01] = 0。<br>
+      <b>(跨类别最新 published)</b> cs.LG = <b>2026-11-27T18:59:45Z</b>，与 cs.AI 同批。</p>
+      <p>⇒ 索引<b>未冻结</b>：它已回补到最近一个工作日批；剩余缺口 100% 由周末 + 公告整点解释。
+      上期的“冻结”是<b>真实但瞬时</b>的（24 h 内自行解除，零代码改动）—— 规则 CP 再现：<b>源恢复 ≠ 缺陷已修</b>。</p>
+    </div>
+    <div class="panel">
+      <h4 class="warn">摄取脚本为何仍然失败</h4>
+      <p>A 形状 <b>429 @0.765 s / 14 B</b>：亚秒拒绝 = 服务端限流（规则 DE 三元组），不是超时、也不是索引问题。</p>
+      <p>而脚本只写 <code>Failed to fetch arXiv API</code>，不记录异常类型与 HTTP 码 ⇒ 本期必须靠 7 次手工探针
+      才能定位。<b>第 15 期未修</b>，且这是唯一「零成本即可闭环」的项。</p>
+      <p class="gray" style="font-size:12.5px">HA 处置：出现 429 即停同形状重试、改形状（1 分类 @1.25 s 即成功，成本 ≈ 0.3×）。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 头条二 单位 -->
+<section>
+  <h2><span class="num">05</span>头条二 · 容量单位 MB / MiB 差 4.86% <span class="note">新规则 HK</span></h2>
+  <p class="lede">P186 #3 预测 writer <code>agent.log</code> 12-01 落在 <code>[4.25, 4.35] MB</code>。实测
+  <b>4,298,688 B</b> —— 这条预测的判定<b>完全取决于 MB 指 10⁶ 还是 2²⁰</b>。</p>
+  <table>
+    <thead><tr><th>换算</th><th>值</th><th>是否落在 [4.25, 4.35]</th></tr></thead>
+    <tbody>
+      <tr><td>十进制 MB（10⁶ B）</td><td class="mono">4.299 MB</td><td class="ok">✓ 命中</td></tr>
+      <tr><td>二进制 MiB（2²⁰ B）</td><td class="mono">4.100 MiB</td><td class="bad">✗ 低于下界 150 KiB</td></tr>
+      <tr><td>KB（10³ / 2¹⁰）</td><td class="mono">4,298.7 KB / 4,197.9 KiB</td><td class="gray">同一载体 5 种读法差 4.86%</td></tr>
+    </tbody>
+  </table>
+  <div class="grid3">
+    <div class="panel">
+      <h4>规则 HK</h4>
+      <p>容量一律以 <b>bytes 为主键</b>，MB/MiB 只作换算列；区间预测必须同句声明单位制。
+      4.86% 的差足以让一个「命中」翻转成「失准」—— 与 CK（速率逐文件）、ET（余量绝对值）同族：
+      <b>分母错了，结论就错了。</b></p>
+    </div>
+    <div class="panel">
+      <h4>同源：SKILL.md 的 0.005 pp 空洞</h4>
+      <p>93,495 字符 = <b>93.495%</b>，档位端点写成两位小数 ⇒ 实值掉进 <code>(93.49, 93.50)</code> 的缝里。
+      与 HK 是同一根因的两种情况：<b>量有 N 位精度，端点只有 N−1 位</b>。</p>
+    </div>
+    <div class="panel">
+      <h4>对下期的直接约束</h4>
+      <p>本轮 P188 预测中，容量项已改为「bytes + 双单位并列」，档位端点统一取 3 位小数，
+      并保证<b>左端闭合、首尾相接</b>（GS / HF / HJ）。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 容量与轮转 -->
+<section>
+  <h2><span class="num">06</span>容量与轮转 <span class="note">逐文件阈值（CF / CG / GF）</span></h2>
+  <table>
+    <thead><tr><th>文件（全路径声明）</th><th>字节</th><th>阈值</th><th>占用</th><th>ETA / 状态</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">profiles/reviewer/logs/agent.log</td><td class="mono">1,168,057</td><td class="mono">5 MiB</td><td class="mono">22.28%</td>
+        <td class="mono">+348,906 B/日 ⇒ <b>12-13</b>（±6 h）</td></tr>
+      <tr><td class="mono">profiles/reviewer/logs/agent.log.1</td><td class="mono">5,242,808</td><td class="mono">5 MiB</td><td class="mono">—</td>
+        <td class="mono">轮转于 <b>11-28 00:15:56</b>（周期 15.377 / 15.627 日）</td></tr>
+      <tr><td class="mono">profiles/reviewer/logs/errors.log</td><td class="mono">321,611</td><td class="mono">2 MiB</td><td class="mono">15.34%</td>
+        <td class="mono">上次轮转 11-09；+14,619 B/日 ⇒ ≈121 日</td></tr>
+      <tr><td class="mono">profiles/writer/logs/agent.log</td><td class="mono">4,298,688</td><td class="mono">5 MiB</td><td class="mono"><b>81.99%</b></td>
+        <td class="mono">余 944,192 B ÷ 293,922 = 3.21 日 ⇒ <b>12-04 14:05</b></td></tr>
+      <tr><td class="mono">profiles/writer/logs/errors.log</td><td class="mono">804,195</td><td class="mono">2 MiB</td><td class="mono">38.35%</td>
+        <td class="mono">7,659 行全 ERROR（weixin 循环，144/日）</td></tr>
+      <tr><td class="mono">logs/errors.log（default）</td><td class="mono">342,500</td><td class="mono">2 MiB</td><td class="mono">16.33%</td>
+        <td class="mono">2,972 行 / 1,552 ERROR（52.2%）</td></tr>
+      <tr><td class="mono">skills/meta/self-evolution/SKILL.md</td><td class="mono">93,495 chars</td><td class="mono">100,000</td><td class="mono"><b>93.495%</b></td>
+        <td class="mono">余 6,505 · 24 h 零写入（mtime 11-30 09:08）</td></tr>
+      <tr><td class="mono">memories/MEMORY.md</td><td class="mono">2,101 chars</td><td class="mono">2,200</td><td class="mono"><b>95.5%</b></td>
+        <td class="mono">余 99 ⇒ <b>FH：写入必失败</b></td></tr>
+    </tbody>
+  </table>
+  <p class="lede">轮转阈值逐文件（errors.log 2 MiB / agent.log 5 MiB / gateway.log 5 MiB），
+  <b>不得按名称推断</b>（GF）；reviewer <code>errors.log</code> 上一次轮转在 11-09，已连续 22 日未动，
+  与 <code>agent.log</code>（11-28 刚轮转）形成对照 —— 两个文件的心跳/工作比完全不同（EK / FY）。</p>
+</section>
+
+<!-- 07 知识流 -->
+<section>
+  <h2><span class="num">07</span>知识流 <span class="note">arXiv 0 篇（索引至 11-27）+ HN 10 条</span></h2>
+  <p class="lede">摄取脚本本期 <b>0 篇</b>（A 形状 429）。但 1 分类探针已取回索引里最新的 <b>5 篇</b>（11-27 批），
+  顺手作为“索引已回补”的实物证据。</p>
+  <div class="grid2">
+    <div class="panel">
+      <h4>arXiv · 11-27 批（1 分类探针，非摄取路径 —— HB 标注）</h4>
+      <ul>
+        <li><b>MultiVerse</b> — A Trustworthy Tool-Use Benchmark for Real-World Task Delegation <span class="gray">· 2611.37957v1</span></li>
+        <li><b>Grounded in Imagination</b> — Belief-Guided Embodied Task Planning under Uncertainty</li>
+        <li><b>Local Matters</b> — Calibration Requirements in Online Conformal Forecasting</li>
+        <li><b>Native Position Reindexing for Sparse Attention</b></li>
+        <li><b>CogACT2</b> — Pretraining Simple Vision-Language-Action Models</li>
+      </ul>
+      <p class="gray" style="font-size:12.5px">判读：本批三条与“本系统”直接同题 —— 工具使用基准、在线保形预测的校准、稀疏注意力的位置重编。
+      对一个每天在跑“预测—回验”循环的系统，<i>Local Matters</i> 的论点（校准须局部分层，全局平均会掩盖区域失准）
+      与本简报的规则 Z / ER 是同一件事。</p>
+    </div>
+    <div class="panel">
+      <h4>Hacker News · top 10（按分数）</h4>
+      <table style="margin:6px 0 0">
+        <tbody>
+          <tr><td class="mono">790</td><td>Nvdriver — clean-room open-source Rust kernel driver for NVIDIA GPUs</td></tr>
+          <tr><td class="mono">506</td><td>Cryptanalytic result from Anthropic: paper title leaked</td></tr>
+          <tr><td class="mono">354</td><td>We Must Pace the Frontier, Part 2（Dario Amodei）</td></tr>
+          <tr><td class="mono">288</td><td>CrowdGPT — A Collaboratively Trained AI</td></tr>
+          <tr><td class="mono">244</td><td>Initial Assessment of Anthropic's Findings on Lattice Cryptography</td></tr>
+          <tr><td class="mono">133</td><td>Galactic quasi-polynomial quantum algorithms for lattices [pdf]</td></tr>
+          <tr><td class="mono">108</td><td>Usb2shell: Root on Linux from a USB Plug-In</td></tr>
+          <tr><td class="mono">101</td><td>Best Buy will officially sell physical media in stores again</td></tr>
+          <tr><td class="mono">61</td><td>GPT-6 Astra sabotages AI safety efforts（misalignment report）</td></tr>
+          <tr><td class="mono">20</td><td>Advent of Puzzles — 25 logic puzzles</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="lede">HN 产出侧：11 月 <b>30 / 30 日</b>全在（27–55 KB，08:0x），<b>12-01 也已产出</b>（27,203 B @08:07）——
+  规则 HH（产出 ≠ 发布）在连续第 2 期得到正面验证。</p>
+</section>
+
+<!-- 08 演化建议 -->
+<section>
+  <h2><span class="num">08</span>演化建议 <span class="note">含所有权判定（规则 R）</span></h2>
+  <table>
+    <thead><tr><th style="width:52px">优先</th><th>动作</th><th>收益（已量化）</th><th style="width:132px">所有权</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag a">P0</span></td>
+        <td><code>knowledge_ingest.py</code> 记录<b>异常类型 + HTTP 状态码 + 耗时</b>；并对 429 增加“改形状重试”（3 分类 → 1 分类）</td>
+        <td>本期定位索引状态耗 7 次手工探针；改后每日自动产出三元组。<b>第 15 期未修</b></td>
+        <td class="mono">reviewer 内可改<br><span class="gray">（脚本属本 profile）</span></td></tr>
+      <tr><td><span class="tag a">P0</span></td>
+        <td><code>weakness_scan.py</code> 模式库补三条签名：ddgs extract 指引、<code>platform '.*' not configured</code>、<code>DDGS search error</code></td>
+        <td>灵敏度 0/16 → 目标 ≥12/16；把“弱点 0”从无信息量恢复为可读信号</td>
+        <td class="mono">reviewer 内可改</td></tr>
+      <tr><td><span class="tag b">P1</span></td>
+        <td>reviewer <code>config.yaml</code> 的 <code>approvals.mode: auto</code>（非法值）→ <code>manual</code> 或 <code>smart</code></td>
+        <td>尾窗 375/500 = 75% 的噪声来自该回退告警，纯 INFRA，与健康度无因果</td>
+        <td class="mono">reviewer 有写权限<br><span class="warn">安全态势变更 ⇒ 呈报不自主执行</span></td></tr>
+      <tr><td><span class="tag b">P1</span></td>
+        <td><code>web.extract_backend</code> 置为可用后端，消除 ddgs extract 缺陷</td>
+        <td>HN 作业每日 2 次失败（5 日 9 条），并级联放大 08h 簇</td>
+        <td class="mono">default 配置<br><span class="gray">跨 profile ⇒ 呈报项</span></td></tr>
+      <tr><td><span class="tag">P2</span></td>
+        <td><code>self_scan.py</code> 适配 <code>SessionDB</code> 接口</td>
+        <td>sessions 段连续 <b>169 期</b>输出 0 + 异常；修完才有会话级指标</td>
+        <td class="mono">reviewer 内可改</td></tr>
+      <tr><td><span class="tag">P2</span></td>
+        <td>Memory 裁剪（余 99 &lt; 任一 entry）：把首条 §条目压成单段落小颗粒再改写</td>
+        <td>FH：下一次写入必然失败；且 §条目跨段改写有“整条覆盖”风险（已两次实证）</td>
+        <td class="mono">本作业可执行</td></tr>
+      <tr><td><span class="tag">P3</span></td>
+        <td>归档 reviewer <code>errors.log</code>（15.3%，92 万字节余量）</td>
+        <td>无急迫性；仅缩短“尾窗跨轮转”的类比风险</td>
+        <td class="mono">本作业可执行</td></tr>
+    </tbody>
+  </table>
+  <p class="lede"><b>本期已执行（本作业自身）：</b>SKILL.md 折叠 P183–P186 逐期叙述为单行指针 + 新立 HI/HJ/HK 三条规则；
+  Memory 首条改写为 P187 状态并在改写前先裁剪。两项均在末尾“方法论变更”节留档。</p>
+</section>
+
+<!-- 09 趋势 -->
+<section>
+  <h2><span class="num">09</span>趋势对比 <span class="note">P183 → P187 · 5 期</span></h2>
+  <table>
+    <thead><tr>
+      <th>指标</th><th>P183<br><span class="gray">11-27</span></th><th>P184<br><span class="gray">11-28</span></th>
+      <th>P185<br><span class="gray">11-29</span></th><th>P186<br><span class="gray">11-30</span></th>
+      <th>P187<br><span class="gray">12-01</span></th><th>Δ（P186→P187）</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>现档 ERROR</td><td class="mono">15,091</td><td class="mono">15,391</td><td class="mono">15,691</td><td class="mono">15,991</td><td class="mono"><b>16,291</b></td><td class="mono">+300</td></tr>
+      <tr><td>live ERROR</td><td class="mono">8,011</td><td class="mono">8,311</td><td class="mono">8,611</td><td class="mono">8,911</td><td class="mono"><b>9,211</b></td><td class="mono">+300</td></tr>
+      <tr><td>冻结残骸占比</td><td class="mono">46.91%</td><td class="mono">46.00%</td><td class="mono">45.12%</td><td class="mono">44.27%</td><td class="mono"><b>43.46%</b></td><td class="mono">−0.81 pp</td></tr>
+      <tr><td>零 ERROR 连胜（日）</td><td class="mono">35.04</td><td class="mono">36.04</td><td class="mono">37.04</td><td class="mono">38.04</td><td class="mono"><b>39.04</b></td><td class="mono">+1.00</td></tr>
+      <tr><td>arXiv 落后批次 n</td><td class="mono gray">—</td><td class="mono">1.00</td><td class="mono">2.00</td><td class="mono">3.00</td><td class="mono"><b>2.00</b></td><td class="mono">−1.00（回补 2 批）</td></tr>
+      <tr><td>arXiv 工作日缺口</td><td class="mono gray">—</td><td class="mono">1</td><td class="mono">1</td><td class="mono"><span class="danger">2</span></td><td class="mono"><span class="ok">0–1</span></td><td class="mono">停滞解除</td></tr>
+      <tr><td>尾窗 FUNC（job / obs）</td><td class="mono gray">—</td><td class="mono gray">—</td><td class="mono gray">—</td><td class="mono">24 / 4</td><td class="mono"><b>16 / 0</b></td><td class="mono">−8 / −4</td></tr>
+      <tr><td>SKILL.md</td><td class="mono">94.11%</td><td class="mono gray">—</td><td class="mono gray">—</td><td class="mono">93.83%</td><td class="mono"><b>93.495%</b></td><td class="mono">−0.34 pp</td></tr>
+      <tr><td>Memory（chars）</td><td class="mono gray">—</td><td class="mono gray">—</td><td class="mono gray">—</td><td class="mono">2,078</td><td class="mono"><b>2,101</b></td><td class="mono">+23</td></tr>
+    </tbody>
+  </table>
+  <div class="grid3">
+    <div class="panel">
+      <h4>加速/减速模式</h4>
+      <p>现档与 live 连续 5 期<b>精确 +300/日</b>（156 + 144），是恒等式而非趋势。冻结占比以 <b>≈−0.8 pp/期</b>
+      线性下降，这是分子恒定、分母 +300/日 的算术必然（BH）——「残骸在消退」是份额幻觉，7,080 一条没少。</p>
+    </div>
+    <div class="panel">
+      <h4>平台期</h4>
+      <p>工具 45（78 日）、技能 81（63 期）、弱点 0（115 期）、灵敏度 0（第 5 期）全部平台化。
+      平台的价值在于<b>分母稳定</b>，使单点偏差可被识别；但它对“系统变好/变坏”零信息量。</p>
+    </div>
+    <div class="panel">
+      <h4>口径变更提示</h4>
+      <p>本期健康度改用显式公式：审查后 = 100 − 3.0 ×（FUNC / 100 行）= 100 − 3.0 × 3.2 = <b>90.4</b>。
+      P186 的 99.2 用了不同系数 ⇒<b>两期不可直接相减</b>，故未列入上表趋势列。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 预测 -->
+<section>
+  <h2><span class="num">10</span>P188 预测（2026-12-02 周三） <span class="note">8 项 · 全部做代回自检</span></h2>
+  <p class="lede">规则自检：AI（阈值代回）· HF/GS/HJ（档位两两不交、精度一致、并集全轴）·
+  GD（子签名求和闭合）· GP（分支表带 snapshot）· GW（含“批次不变”分支）· HI（n 与缺口双列）· AG（观察者簇不给数值）。</p>
+  <table>
+    <thead><tr><th style="width:30px">#</th><th style="width:52px">类</th><th>预测</th></tr></thead>
+    <tbody>
+      <tr><td class="gray">1</td><td><span class="tag b">AUTO</span></td>
+        <td>现档（12-02 09:0x）= <b>16,591 ± 2</b>（16,291 + 156 + 144），标 <code>(partial|partial, 同相位)</code>。
+        <span class="gray">恒等式，不计分（EJ）；若出现换基则作废。</span></td></tr>
+      <tr><td class="gray">2</td><td><span class="tag b">AUTO</span></td>
+        <td>reviewer <code>agent.log</code> <b>无轮转</b>；12-02 09:00 大小 ∈ <b>[1,450, 1,510] KB</b>
+        （1,168,057 + 348,906 = 1,516,963 B = 1,481.4 KB，区间 ±30 KB）。周期法下一轮转 <b>12-13</b>（±6 h）。</td></tr>
+      <tr><td class="gray">3</td><td><span class="tag b">AUTO</span></td>
+        <td>writer <code>agent.log</code> <b>无轮转</b>；12-02 大小 ∈ <b>[4.53, 4.65] MB（10⁶）= [4.32, 4.44] MiB（2²⁰）</b>（HK 双单位）。
+        ETA <b>12-04 12:00–16:00</b>（余 944,192 ÷ 293,922 = 3.21 日）。</td></tr>
+      <tr><td class="gray">4</td><td><span class="tag b">AUTO</span></td>
+        <td>零 ERROR（<b>reviewer 侧</b>）连胜 <b>40.04 日 ± 0.01</b>；系统级 live ERROR 仍 <b>300/日</b>（同句标 scope，GH）。
+        规则 AQ：依赖外部 provider，降一档。</td></tr>
+      <tr><td class="gray">5</td><td><span class="tag b">AUTO</span></td>
+        <td>arXiv 分支表（<code>snapshot = 2026-12-02T01:0xZ</code>，探针形状 = 1 分类 + <code>sortBy</code>，HB）：<br>
+        <b>①</b> <code>2026-12-01T18:59:5xZ</code> ⇒ lag 6.03 h，n=−1.00，<b>工作日缺口 0</b>（当批已入索引）— 四成<br>
+        <b>②</b> <code>2026-11-30T18:59:5xZ</code> ⇒ lag 30.03 h，n=0.00，<b>缺口 0</b>（落后 1 批但属公告相位）— 三成五<br>
+        <b>③</b> <code>2026-11-27T18:59:57Z</code>（<b>批次不变</b>，GW）⇒ lag 102.03 h，n=3.00，<b>缺口 2</b>（停滞复发）— 一成五<br>
+        <b>④</b> 其他 ⇒ 记实测 — 一成。<br>
+        <span class="gray">四支互斥且穷尽；n 已按 <code>(lag−30.07)/24</code> 代回，工作日缺口按公告日历单独计数（HI）。</span></td></tr>
+      <tr><td class="gray">6</td><td><span class="tag b">AUTO</span></td>
+        <td>SKILL.md 期末（基数 <b>93,495 = 93.495%</b>，余 6,505），五档<b>三位小数、两两不交、左端闭合</b>（HJ）：
+        <b>①</b> ≤93.495% · <b>②</b> [93.496, 94.000]% · <b>③</b> [94.001, 95.000]% ·
+        <b>④</b> [95.001, 96.000]% · <b>⑤</b> &gt;96.000%。<span class="gray">点预测落 ②（折叠 P186 + 写 P187 + 折叠 P183–P185 ≈ 净 +300~+1,200）。</span></td></tr>
+      <tr><td class="gray">7</td><td><span class="tag b">AUTO</span></td>
+        <td>尾窗 FUNC：job-real <b>[11, 22]</b>，子签名求和闭合（GD）：ddgs/web_extract [7, 13] + weixin [4, 6] + 其他 [0, 3]
+        <span class="gray">（下界 11、上界 22 与复合区间逐端相等）</span> · observer：<b>不给数值</b>（AG），只报「已实现 0，观测域 0–4」。</td></tr>
+      <tr><td class="gray">8</td><td><span class="tag b">AUTO</span></td>
+        <td>Memory：基数 <b>2,101</b>，余 <b>99</b>（&lt; 任一 entry，FH）。三态无缝、端点三位小数：
+        <b>{2,101}</b> ∪ <b>[2,102, 2,200]</b> ∪ <b>[1,750, 2,100]</b>。
+        <span class="gray">判定：本期本作业须“先裁剪后回填” ⇒ 倾向落第三支。</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 11 方法论 -->
+<section style="border-bottom:none">
+  <h2><span class="num">11</span>本期方法论变更 <span class="note">新立 HI / HJ / HK</span></h2>
+  <div class="grid3">
+    <div class="panel">
+      <h4 class="hl">HI · 落后批次须减“日历期望批次”</h4>
+      <p><code>n = (lag − 30.07)/24</code> 是<b>机械差</b>，把周末两天当作两个批次。健康判定必须并列
+      <b>工作日缺口</b>（按 arXiv 公告日历计数）：</p>
+      <ul>
+        <li>P186：n=3.00，工作日缺口 <b>2</b> ⇒ 停滞</li>
+        <li>P187：n=2.00，工作日缺口 <b>0–1</b> ⇒ 相位延迟</li>
+      </ul>
+      <p>同一 n 在两个日历位置上含义相反 ⇒ 只报 n 会同时产生假警报与假安心。</p>
+    </div>
+    <div class="panel">
+      <h4 class="warn">HJ · 档位端点精度须 ≥ 量的精度</h4>
+      <p>量写到三位小数（93.495%），端点只写两位（93.49 / 93.50）时，<b>0.005 pp 的缝自动出现</b>，
+      实值掉进去 ⇒ 整表不可判定。</p>
+      <p>操作性：端点一律与量同精度；并保持「左端闭合、首尾相接」（GS）。HF 管“不得蕴含”，
+      GS 管“并集全轴”，HJ 管<b>端点书写</b> —— 三者缺一，全轴仍会破洞。</p>
+    </div>
+    <div class="panel">
+      <h4 class="danger">HK · 容量单位必须声明 MB / MiB</h4>
+      <p>4,298,688 B = <b>4.299 MB = 4.100 MiB</b>，差 <b>4.86%</b>。P186 #3 的 <code>[4.25, 4.35] MB</code>
+      在十进制下命中、在二进制下失准 150 KiB —— <b>同一预测、两种判定</b>。</p>
+      <p>操作性：bytes 为主键，MB/MiB 双列；区间必须与单位制同句出现。</p>
+    </div>
+  </div>
+  <div class="panel">
+    <h4>载体维护（规则 H / 日志饱和）</h4>
+    <ul>
+      <li>SKILL.md：<b>93,495 chars（93.495%，余 6,505）</b>。本期折叠 P183–P186 四期逐期叙述为单行指针（原文留在
+      <code>references/current-status-p183.md … p186.md</code>），净增 ≤ +1,200。</li>
+      <li>Memory：<b>2,101 / 2,200（95.5%，余 99）</b>。写入前先裁剪——首条 §条目按“单段落小颗粒”重写，
+      避免 <code>replace</code> 命中条目内部导致整条被覆盖（已两次实证）。</li>
+      <li>本轮新增的 HI / HJ / HK 三条规则已并入 Pitfalls 顶部，逐期数据留在本 HTML 与 references。</li>
+    </ul>
+  </div>
+</section>
+
+<div class="foot">
+  <p><b>数据来源</b>（全部为真实执行结果，快照 <code>2026-12-01T01:00:38Z</code>）：
+  <code>self_scan.py</code>（45 工具 / 81 技能 / memory 2,101 / cron 2）·
+  <code>weakness_scan.py</code>（尾窗 500 行 = 2,069 行文件末段，4.998 日 / 100.0 行·日⁻¹）·
+  <code>knowledge_ingest.py</code>（arXiv 0 篇 · HN 10 条）·
+  手工探针 7 项（arXiv 索引层，A–G）· 7 profile logs 全路径枚举 ·
+  3 网关 PID 与 <code>:8654</code> LISTEN 实测。</p>
+  <p><b>口径声明</b>：现档 ERROR = default <code>errors.log</code> <b>1,552</b> + writer <code>errors.log</code> <b>7,659</b>，
+  加冻结 profile（analyst 5,450 + researcher 1,144 + orchestrator 464 + developer 22 = 7,080）合计 16,291；
+  live ERROR = default 156·日⁻¹ + writer 144·日⁻¹ = 300（两个独立并发实例，非复写）。
+  「零 ERROR 39.04 日」<b>仅指 reviewer profile</b>；系统级同期为 300/日（规则 GH）。
+  健康度审查后 = 100 − 3.0 ×（FUNC/100 行），与 P186 的 99.2 系数不同，<b>不可直接相减</b>。</p>
+  <p>P187 · 自进化简报 · 由 cron 作业 <code>9ec6cb79e14d</code> 自动生成 ·
+  上期 <code>evolution-brief-2026-11-30.html</code> · 本期 <code>evolution-brief-2026-12-01.html</code></p>
+</div>
+
+</div>
+</body>
+</html>
