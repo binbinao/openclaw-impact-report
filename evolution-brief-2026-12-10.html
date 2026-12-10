@@ -162,12 +162,11 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
 
 <table>
 <thead><tr><th>FUNC 族</th><th>容器（logger）</th><th class="num">件</th><th>形态</th><th>归属</th></tr></thead>
-<tbody><tr><td>作业脚本自伤</td><td>agent.tool_executor（非 pending）</td><td class="num">14</td><td>HN 作业 traceback / SyntaxError / AssertionError / read_file 缺失</td><td>job-real</td></tr>
+<tbody><tr><td>作业 / 读取自伤</td><td>agent.tool_executor（非 pending）</td><td class="num">9</td><td>HN 作业 5（unclosed tags / TypeError / SyntaxError / process_manage / AssertionError）+ 观察者 4</td><td>job 5 / obs 4</td></tr>
 <tr><td>weixin 未配置</td><td>cron.scheduler</td><td class="num">5</td><td>`platform 'weixin' not configured/enabled` 每日 1 条 × 5 日</td><td>job-real</td></tr>
-<tr><td>ddgs 抽取缺陷</td><td>tool_executor + ddgs.provider + web_tools</td><td class="num">4</td><td>`ddgs is a search-only backend` 4 件（第 88 日未修）</td><td>job-real</td></tr>
-<tr><td>provider 流中断</td><td>chat_completion_helpers + conversation_loop</td><td class="num">3</td><td>12-07 08:03:32 `provider_stream_non_json_data`（ERROR）</td><td>job-real</td></tr>
-<tr><td>url_safety 误判</td><td>tools.url_safety</td><td class="num">2</td><td>gist.github.com → 2001::1；teamviewer → 10.6.208.214</td><td>job-real</td></tr>
-<tr><td>观察者自伤</td><td>前几期简报会话</td><td class="num">4</td><td>12-06 ×2（P193）、12-07 ×2（P194）</td><td>observer</td></tr></tbody>
+<tr><td>ddgs 族</td><td>tool_executor(web_extract) + ddgs.provider + web_tools</td><td class="num">9</td><td>`ddgs is a search-only backend` ×5、`DDGS search error/timeout` ×2、`web_search backend 'ddgs' failed` ×2（第 81 日未修）</td><td>job-real</td></tr>
+<tr><td>provider 流中断</td><td>chat_completion_helpers + conversation_loop</td><td class="num">3</td><td>12-07 08:03:32 `provider_stream_non_json_data`（唯一 ERROR）</td><td>job-real</td></tr>
+<tr><td>url_safety 误判</td><td>tools.url_safety</td><td class="num">2</td><td>gist.github.com → 2001::1；teamviewer → 10.6.208.214</td><td>job-real</td></tr></tbody>
 </table>
 
 <p>两条必须同时说的事：① <b>未解析率 8.8% 小于 0.5% 的常规阈值不成立</b> —— 44 行续行全部来自 12-07 08:03:32 那一条 provider ERROR 的 traceback（44 行 = 单事件），按规则 J 的解析器版，行式口径的污染时长 = 该事件在窗口中的剩余寿命；② 这条 ERROR 在窗口中的位次已从上期的 <b>220</b> 滑到 <b>129</b>，按 123.74 行/日 ⇒ <b>1.04 日后（12-11 上午）出窗</b>，届时未解析率将回到 ≈0，且零 ERROR 连胜继续（连胜与出窗是两件事，规则 DZ）。</p>
@@ -300,12 +299,12 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
 <table>
 <thead><tr><th class="num">P</th><th>动作</th><th>所有者 / 成本</th><th>为什么现在</th></tr></thead>
 <tbody>
-<tr><td class="num">P0</td><td>把 <span class="mono">web.extract_backend</span> 设为 firecrawl / tavily（当前 ddgs 是 search-only）</td><td>default config · 1 行</td><td>连续 88 日、本期 4 件失败；错误消息自带修复指引 ⇒ 最高优先级</td></tr>
+<tr><td class="num">P0</td><td>把 <span class="mono">web.extract_backend</span> 设为 firecrawl / tavily（当前 ddgs 是 search-only）</td><td>default config · 1 行</td><td>连续 81 日、本期 9 件失败；错误消息自带修复指引 ⇒ 最高优先级</td></tr>
 <tr><td class="num">P0</td><td><span class="mono">knowledge_ingest.py</span> 记录异常类型 + HTTP 状态码（现硬编码 <span class="mono">Failed to fetch arXiv API</span>）</td><td>reviewer scripts · 3 行</td><td>第 25 期未修；本期首发成功纯属抽样运气，仍不可归因</td></tr>
 <tr><td class="num">P1</td><td>模式库补 <span class="mono">provider_stream|Error code: 5\d\d|DDGS search timed out|Blocked request to private</span></td><td>reviewer scripts · 4 行</td><td>本期 28 件 FUNC 全部未入库，报「弱点 0」等于失明</td></tr>
-<tr><td class="num">P1</td><td>url_safety：A/AAAA 双解析后再判私网</td><td>default core（规则 R：报告项）</td><td>第 3 例、第 2 个域名；单地址放行已被证伪两次</td></tr>
+<tr><td class="num">P1</td><td>url_safety：A/AAAA 双解析后再判私网</td><td>default core（规则 R：报告项）</td><td>两个域名、两种地址族（IPv6 Teredo / IPv4 10.6/16）；单地址放行已被证伪两次</td></tr>
 <tr><td class="num">P2</td><td>gateway.log / agent.log 的 ETA 一律由逐小时直方图导出，法二只作下界</td><td>本简报脚本 · 已在本期手动执行</td><td>本期 2.23× 误差的全部来源</td></tr>
-<tr><td class="num">P2</td><td>HN 作业 prompt 禁 heredoc / 裸域名（12-06 起的 4 件自伤全在此）</td><td>cron job prompt</td><td>规则 CV / tirith lookalike-TLD，成本 0</td></tr>
+<tr><td class="num">P2</td><td>HN 作业 prompt 禁 heredoc / 裸域名（12-06 起的 5 件 HN 作业自伤全在此）</td><td>cron job prompt</td><td>规则 CV / tirith lookalike-TLD，成本 0</td></tr>
 </tbody>
 </table>
 
