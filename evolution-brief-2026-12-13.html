@@ -133,7 +133,7 @@ svg{display:block;width:100%;height:auto}
     <span class="chip warn">轮转命中 · 钟点晚 1h57m</span>
     <span class="chip">预测 8/10 = 80.0%</span>
   </div>
-  <h1>零 ERROR <em>6.0400</em> 日未断<br>但「唯一 ERROR」已<em>出窗 162 行</em></h1>
+  <h1>零 ERROR <em>6.0400</em> 日未断<br>但「唯一 ERROR」已<em>整体出窗（窗外 163 行）</em></h1>
   <p class="sub">
     本期三条主线：① <b>reviewer 唯一 ERROR（12-07 08:03:32）位于第 2,641 行、窗口起点 2,804</b> —— 它已整体出窗 162 行，
     「弱点 = 0」连续第三期是<b>窗口位移</b>而非修复；② <b>agent.log 轮转精确命中（12-13 08:02:32）</b>，但比上期估的 06:05 晚 <b>1h57m</b>，
@@ -160,10 +160,10 @@ svg{display:block;width:100%;height:auto}
   <p>reviewer <code>errors.log</code> 全文件仅 <b>1 条 ERROR</b>，时间戳 <code>2026-12-07 08:03:32</code>（
   <code>agent.chat_completion_helpers</code>，tag <code>cron_a077650b277d_20261207_080009</code>，
   签名 <code>provider_stream_non_json_data</code>）。它在全文件的<b>第 2,641 行</b>，而本期 500 行尾窗的起点是
-  <span class="mono">3,302 − 499 = 2,804</span>。</p>
-  <p><span class="mono">2,641 &lt; 2,804</span> ⇒ 证据整体落在窗外 <b>163 行</b>。它越窗的时刻是文件总行数达到
-  <span class="mono">2,641 + 499 = 3,140</span> 的那一行，即在 <b>162 行之前</b>；按尾窗实测 99.2 记录/日推算，
-  出窗发生在本期之前的 <b>≈1.6 日</b>（12-11 傍晚前后）。</p>
+  <span class="mono">3,303 − 499 = 2,804</span>。</p>
+  <p><span class="mono">2,641 &lt; 2,804</span> ⇒ 证据整体落在窗外 <b>163 行</b>（= 2,804 − 2,641；两种说法同一个事实：
+  <b>窗外距离 163 行 / 已越窗 162 行</b>）。越窗发生在文件总行数达 <span class="mono">2,641 + 499 + 1 = 3,141</span> 的那一行，
+  即 <b>162 行之前</b>；按尾窗实测 99.2 记录/日推算，出窗发生在本期之前的 <b>≈1.6 日</b>（12-11 傍晚前后）。</p>
   <p>于是 <code>weakness_scan.py</code> 报「弱点 0 / 500 行全 WARNING」是<b>结构必然</b>：窗口里没有任何 ERROR 可供检出。
   按规则 L①，这必须归因为<b>窗口位移</b>，禁止写成「改善」；按规则 BG，尾窗 ERROR = 0 时规则 J 失效、新 ERROR 落盘即 100% 可见 ——
   所以本期真正的护栏信息是<b>「6.0400 日无新 ERROR」</b>，不是「弱点归零」。</p>
