@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自进化简报 P200 · 2026-12-14</title>
+<style>
+  :root{
+    --bg:#0a0e14; --bg2:#0f1520; --card:#141c28; --card2:#18222f;
+    --line:#22303f; --txt:#e6edf3; --dim:#8b98a8; --dim2:#5f6d7e;
+    --acc:#4fd1c5; --acc2:#63b3ed; --warn:#f6ad55; --bad:#fc8181; --good:#68d391; --vio:#b794f4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.65;padding:0 0 60px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  header{background:linear-gradient(150deg,#0d1b2a 0%,#12263a 45%,#0a1620 100%);border-bottom:1px solid var(--line);padding:46px 0 38px;margin-bottom:34px;position:relative;overflow:hidden}
+  header:before{content:"";position:absolute;top:-120px;right:-80px;width:420px;height:420px;background:radial-gradient(circle,rgba(79,209,197,.16),transparent 68%);border-radius:50%}
+  header:after{content:"";position:absolute;bottom:-160px;left:-60px;width:380px;height:380px;background:radial-gradient(circle,rgba(99,179,237,.13),transparent 70%);border-radius:50%}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);border:1px solid rgba(79,209,197,.35);background:rgba(79,209,197,.08);padding:5px 13px;border-radius:100px;margin-bottom:16px;font-weight:600}
+  h1{font-size:35px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-bottom:12px;background:linear-gradient(100deg,#fff 20%,#9fe8e0 90%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .sub{color:var(--dim);font-size:14.5px;display:flex;flex-wrap:wrap;gap:18px;position:relative;z-index:2}
+  .sub b{color:var(--txt);font-weight:600}
+  h2{font-size:21px;margin:44px 0 16px;display:flex;align-items:center;gap:11px;font-weight:650;letter-spacing:-.01em}
+  h2 .ico{font-size:22px}
+  h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  h3{font-size:15px;color:var(--acc2);margin:26px 0 10px;font-weight:650;letter-spacing:.01em}
+  p{color:#c3ced9;font-size:14.5px;margin-bottom:12px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:17px 19px;position:relative;overflow:hidden}
+  .card.accent:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--acc),var(--acc2))}
+  .card .lbl{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim2);margin-bottom:7px;font-weight:600}
+  .card .val{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+  .card .note{font-size:12.5px;color:var(--dim);margin-top:5px}
+  .val.g{color:var(--good)} .val.w{color:var(--warn)} .val.b{color:var(--bad)} .val.a{color:var(--acc)} .val.v{color:var(--vio)}
+  table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:13.4px}
+  th{text-align:left;padding:10px 11px;background:var(--card2);color:var(--dim);font-weight:600;font-size:11.8px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:9px 11px;border-bottom:1px solid rgba(34,48,63,.55);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:rgba(79,209,197,.035)}
+  td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;font-size:12.4px}
+  .tag{display:inline-block;padding:2px 8px;border-radius:5px;font-size:11.5px;font-weight:600;white-space:nowrap}
+  .t-ok{background:rgba(104,211,145,.14);color:var(--good);border:1px solid rgba(104,211,145,.28)}
+  .t-no{background:rgba(252,129,129,.13);color:var(--bad);border:1px solid rgba(252,129,129,.3)}
+  .t-mid{background:rgba(246,173,85,.13);color:var(--warn);border:1px solid rgba(246,173,85,.3)}
+  .t-info{background:rgba(99,179,237,.12);color:var(--acc2);border:1px solid rgba(99,179,237,.28)}
+  .t-vio{background:rgba(183,148,244,.13);color:var(--vio);border:1px solid rgba(183,148,244,.3)}
+  .alert{border-radius:11px;padding:15px 18px;margin:16px 0;font-size:14px;border-left:3px solid;background:var(--card)}
+  .a-warn{border-color:var(--warn);background:linear-gradient(90deg,rgba(246,173,85,.07),var(--card))}
+  .a-bad{border-color:var(--bad);background:linear-gradient(90deg,rgba(252,129,129,.07),var(--card))}
+  .a-good{border-color:var(--good);background:linear-gradient(90deg,rgba(104,211,145,.07),var(--card))}
+  .a-info{border-color:var(--acc2);background:linear-gradient(90deg,rgba(99,179,237,.07),var(--card))}
+  .alert b{color:#fff}
+  .hl{display:grid;gap:13px;margin:18px 0 6px}
+  .hlitem{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 18px;display:grid;grid-template-columns:38px 1fr;gap:14px}
+  .hlitem .n{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;background:linear-gradient(135deg,rgba(79,209,197,.2),rgba(99,179,237,.14));color:var(--acc);border:1px solid rgba(79,209,197,.3)}
+  .hlitem h4{font-size:14.6px;margin-bottom:5px;font-weight:650;color:#fff}
+  .hlitem p{font-size:13.6px;margin:0;color:#a9b7c6}
+  .bar{height:7px;background:#1b2531;border-radius:99px;overflow:hidden;margin-top:8px}
+  .bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+  .bar>i.w{background:linear-gradient(90deg,var(--warn),#ed8936)}
+  .bar>i.b{background:linear-gradient(90deg,var(--bad),#e53e3e)}
+  ul{margin:8px 0 14px 0;padding-left:20px}
+  li{color:#c3ced9;font-size:14px;margin-bottom:7px}
+  li b{color:#fff}
+  .rule{background:linear-gradient(135deg,rgba(183,148,244,.09),rgba(20,28,40,.9));border:1px solid rgba(183,148,244,.25);border-radius:11px;padding:15px 18px;margin:13px 0}
+  .rule .rh{font-size:13px;font-weight:700;color:var(--vio);letter-spacing:.04em;margin-bottom:7px}
+  .rule p{font-size:13.4px;margin:0 0 7px}
+  .rule p:last-child{margin-bottom:0}
+  .rule code{background:rgba(0,0,0,.35);padding:1.5px 6px;border-radius:4px;font-family:ui-monospace,Menlo,monospace;font-size:12.3px;color:#9fe8e0}
+  footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);color:var(--dim2);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .small{font-size:12.4px;color:var(--dim)}
+  .kbd{font-family:ui-monospace,Menlo,monospace;background:#1b2531;border:1px solid var(--line);padding:1px 6px;border-radius:4px;font-size:12px;color:#9fe8e0}
+  @media(max-width:640px){h1{font-size:26px} .card .val{font-size:23px} table{font-size:12.3px} th,td{padding:8px 7px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">Self-Evolution Brief · Period 200</div>
+    <h1>四常量第 54 期全冻 · 零 ERROR 7.04 日破纪录 · arXiv「可用却摄取失败」</h1>
+    <div class="sub">
+      <span>📅 <b>2026-12-14</b> 09:05 CST</span>
+      <span>🔍 快照 <b>01:05:56Z</b></span>
+      <span>🧬 第 <b>200</b> 期</span>
+      <span>📦 现档 <b>20,192</b> ERROR</span>
+      <span>🎯 上期精度 <b>10/11 = 90.9%</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <h2><span class="ico">🎯</span>执行摘要</h2>
+  <div class="hl">
+    <div class="hlitem">
+      <div class="n">1</div>
+      <div>
+        <h4>零 ERROR 连胜 7.0427 日 —— 破 P199 的 6.0400，但「弱点 0」仍是纯窗口位移</h4>
+        <p>唯一一条 reviewer ERROR（<span class="mono">2026-12-07 08:03:32</span>，行 <b>2,641</b>）距本期窗口起点（行 <b>2,915</b>）已 <b>出窗 274 行</b>。窗口内 FUNC 事件 <b>16</b> 起、检测器检出 <b>0</b> 起 ⇒ <b>灵敏度 0/16 = 0</b>。「弱点 = 0」不含任何健康信息量（规则 L① / GT）。</p>
+      </div>
+    </div>
+    <div class="hlitem">
+      <div class="n">2</div>
+      <div>
+        <h4>arXiv：API 完全健康（200 / 0.838 s / 10 篇），失败是「慢成功卡在 15 s 阈值边缘」</h4>
+        <p>摄取脚本报 <span class="mono">Failed to fetch arXiv API</span>，但同一分钟用<b>同一 3 分类形状</b>探针拿回 <b>200 · 28,348 B · 10 篇 · 0.838 s</b>。2 分钟窗口 7 次请求：快成功 3（0.39–0.84 s）／<b>慢成功 2（10.58、14.90 s）</b>／快拒 429 1（0.68 s）／超时 1（25.35 s）。脚本 <code>REQUEST_TIMEOUT = 15</code>，而慢成功 <b>14.895 s = 预算的 99.3%</b> ⇒ 阈值落在延迟分布内部（GE 第 4 例）。</p>
+      </div>
+    </div>
+    <div class="hlitem">
+      <div class="n">3</div>
+      <div>
+        <h4>P199 写下的「可证伪条件」在自身相位下必然读出「推翻」—— 伪测试</h4>
+        <p>P199 断言：<span class="small">「若 12-14 仍停 12-10，则 n→2，周末空档解释被推翻」</span>。但 09:00 CST = 20:00 ET 恰是<b>公告整点</b>，快照距公告仅 2–6 分钟，当批<b>结构性不可见</b>（IF / IJ 推论）。实测 01:05:56Z 仍 0 篇 / 794 B ⇒ 与「周末空档」和「索引未及」<b>两种解释完全同形</b>。该条件在任何 09:00 相位下都必然触发 ⇒ <b>不可证伪</b>（新规则 JB）。</p>
+      </div>
+    </div>
+    <div class="hlitem">
+      <div class="n">4</div>
+      <div>
+        <h4>容量预测 #11 在 4 分钟内由 ✗ 翻成 ✓（规则 CU 第 2 次实证）</h4>
+        <p>reviewer <span class="mono">errors.log</span>：09:01:21 读 <b>528,505 B</b>（低于预测下界 530,000 ⇒ ✗）；09:05+ 读 <b>530,173 B</b>（高于下界 173 B ⇒ ✓）。差值全部来自观察者写入（≈400 B/min）。<b>区间下界落在观察者 4 分钟写入量（≈1.6 KB）之内，等于制造不可判区</b>（新规则 JC）。</p>
+      </div>
+    </div>
+  </div>
+
+  <h2><span class="ico">📊</span>1 · 能力状态</h2>
+  <div class="grid g4">
+    <div class="card accent"><div class="lbl">工具</div><div class="val a">45</div><div class="note">第 86 日零变化</div></div>
+    <div class="card accent"><div class="lbl">技能</div><div class="val a">81</div><div class="note">10 active · 21 stale · 50 archived</div></div>
+    <div class="card accent"><div class="lbl">SKILL.md</div><div class="val w">88.317%</div><div class="note">88,317 / 100,000 chars · 余 11,683</div></div>
+    <div class="card accent"><div class="lbl">Memory</div><div class="val w">2,088</div><div class="note">94% · 余 112 chars</div></div>
+    <div class="card accent"><div class="lbl">Cron 作业</div><div class="val g">2 / 2</div><div class="note">全部 active，0 paused</div></div>
+    <div class="card accent"><div class="lbl">冻结残骸</div><div class="val v">7,080</div><div class="note">4 profile · 冻结 90 日</div></div>
+    <div class="card accent"><div class="lbl">零 ERROR</div><div class="val g">7.0427 日</div><div class="note">末次 12-07 08:03:32</div></div>
+    <div class="card accent"><div class="lbl">健康度</div><div class="val w">85.0</div><div class="note">审查后 99.52（差 14.52）</div></div>
+  </div>
+
+  <p class="small" style="margin-top:14px">四常量（工具 45 · 技能 81 · SKILL.md 88.317% · 冻结残骸 7,080）<b>第 54 期全部零变化</b>。Memory 不属四常量：本期 <b>2,007 → 2,088（+81）</b>，落在 P199 #8 的分支②「替换 +[1, 120]」内 ⇒ 命中（AC 三态）。</p>
+
+  <h3>扫描完整性</h3>
+  <table>
+    <thead><tr><th>扫描项</th><th>结果</th><th>口径说明</th></tr></thead>
+    <tbody>
+      <tr><td>工具枚举</td><td class="num">45</td><td>categories 45 个单键，无重复</td></tr>
+      <tr><td>技能枚举</td><td class="num">81 记录 / 19 目录</td><td>agent-created 3 项（document-output-format · scheduled-content-briefs · weixin-content）</td></tr>
+      <tr><td>会话数据库</td><td><span class="tag t-no">API 不可用</span></td><td class="mono">'SessionDB' object has no attribute 'list_sessions'</td></tr>
+      <tr><td>日志档案</td><td class="num">7 profile</td><td>find 枚举 + 判活：live 3（default / writer / reviewer）· 冻结 4</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="ico">⚠️</span>2 · 弱点诊断</h2>
+
+  <div class="alert a-info">
+    <b>检测器输出：0 弱点（high 0 / medium 0 / low 0）。</b>500 行尾窗全部为 WARNING，无 ERROR、无 medium 以上签名。
+  </div>
+
+  <h3>2.1 「弱点 0」的灵敏度审查（规则 T / GT）</h3>
+  <p>零检出必须并列灵敏度三元组，否则「0」只是分母缺失的同义词。</p>
+  <table>
+    <thead><tr><th>项</th><th class="num">值</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>窗口内 FUNC 事件</td><td class="num b">16</td><td>job-real 15（HN 作业 <span class="mono">a077650b277d</span>）+ observer 1（本作业 <span class="mono">9ec6cb79e14d</span>）</td></tr>
+      <tr><td>检测器检出</td><td class="num b">0</td><td>签名 <span class="mono">Tool … returned error</span> 未入模式库</td></tr>
+      <tr><td>灵敏度</td><td class="num b">0 / 16 = 0.0%</td><td>第 5 类盲区「模式库外」持续</td></tr>
+      <tr><td>窗口内 ERROR 记录</td><td class="num">0</td><td>唯一 ERROR 在行 2,641，窗口起 2,915 ⇒ <b>出窗 274 行</b></td></tr>
+      <tr><td>尾窗有效延迟</td><td class="num w">5.0025 日</td><td>500 记录 / 99.95 记录·日⁻¹；接近历史高位</td></tr>
+    </tbody>
+  </table>
+
+  <div class="alert a-warn">
+    <b>解读纪律：</b>本期「弱点 0」<b>100% 由窗口位移解释</b>（规则 L①）。同一窗口内仍有 16 起真实功能失败，检测器全部漏检。不得表述为「系统无弱点」，应表述为「检测器在 5.00 日尾窗内检出 0 起，同期真实失败 16 起」。
+  </div>
+
+  <h3>2.2 组件分布（500 行尾窗）</h3>
+  <table>
+    <thead><tr><th>组件</th><th class="num">条数</th><th class="num">占比</th><th>性质</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">tools.approval</td><td class="num">365</td><td class="num">73.0%</td><td>活动计数器（配置缺陷 <span class="mono">approvals.mode='auto'</span> 非法值，第 <b>28</b> 期未修）</td></tr>
+      <tr><td class="mono">tools.registry</td><td class="num">75</td><td class="num">15.0%</td><td>纯 INFRA（check_fn 可用性探测，13/作业）</td></tr>
+      <tr><td class="mono">hermes_cli.plugins</td><td class="num">30</td><td class="num">6.0%</td><td>纯 INFRA（3 × 3 份 plugin.json 解析失败）</td></tr>
+      <tr><td class="mono">agent.tool_executor</td><td class="num">25</td><td class="num">5.0%</td><td><b>混合容器</b>：9 pending（INFRA）+ 16 真实失败（FUNC）</td></tr>
+      <tr><td class="mono">cron.scheduler</td><td class="num">5</td><td class="num">1.0%</td><td>纯 INFRA（作业启停）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2.3 FUNC 分解与归属</h3>
+  <div class="grid g3">
+    <div class="card"><div class="lbl">web_extract · ddgs</div><div class="val b">7</div><div class="note">缺陷 <b>第 91 日</b>零例外；配置项自带修复指引</div></div>
+    <div class="card"><div class="lbl">terminal 真实失败</div><div class="val w">8</div><div class="note">含上一期简报脚本自身崩溃（observer）</div></div>
+    <div class="card"><div class="lbl">tool_call 不可修复参数</div><div class="val w">1</div><div class="note">模型输出质量事件</div></div>
+  </div>
+  <p class="small" style="margin-top:10px">FUNC 日率 = 16 / 5.0025 = <b>3.20 条/日</b>，落在 P199 #9 预测区间 [2.8, 8.0] 内。<b>observer 占比 1/16 = 6.3%</b>（P168 曾达 25%，本期显著下降）。</p>
+
+  <h3>2.4 全 profile 枚举 + 判活（规则 BE / T 扩展②）</h3>
+  <table>
+    <thead><tr><th>Profile</th><th class="num">ERROR</th><th class="num">总记录</th><th>末记录</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">default</td><td class="num">3,580</td><td class="num">4,730</td><td class="mono">12-14 08:56</td><td><span class="tag t-ok">live</span></td></tr>
+      <tr><td class="mono">writer</td><td class="num">9,531</td><td class="num">9,531</td><td class="mono">12-14 09:01</td><td><span class="tag t-ok">live</span></td></tr>
+      <tr><td class="mono">reviewer</td><td class="num">1</td><td class="num">3,368</td><td class="mono">12-14 09:05</td><td><span class="tag t-ok">live</span></td></tr>
+      <tr><td class="mono">analyst</td><td class="num">5,450</td><td class="num">5,478</td><td class="mono">09-15 08:11</td><td><span class="tag t-mid">冻结 90 日</span></td></tr>
+      <tr><td class="mono">researcher</td><td class="num">1,144</td><td class="num">1,164</td><td class="mono">09-15 08:12</td><td><span class="tag t-mid">冻结 90 日</span></td></tr>
+      <tr><td class="mono">orchestrator</td><td class="num">464</td><td class="num">484</td><td class="mono">09-15 08:12</td><td><span class="tag t-mid">冻结 90 日</span></td></tr>
+      <tr><td class="mono">developer</td><td class="num">22</td><td class="num">69</td><td class="mono">09-15 08:12</td><td><span class="tag t-mid">冻结 90 日</span></td></tr>
+      <tr style="background:rgba(79,209,197,.05)"><td><b>合计</b></td><td class="num"><b>20,192</b></td><td class="num">24,824</td><td>—</td><td>live <b>13,112</b> · 冻 <b>7,080</b></td></tr>
+    </tbody>
+  </table>
+
+  <div class="rule">
+    <div class="rh">恒等式校验（GX 第 6 证）</div>
+    <p><code>Δ 现档 = +300 = 156（default） + 144（writer）</code>，与 P199 的 19,892 → 本期 20,192 <b>零误差</b>。冻结份额 7,080 / 20,192 = <b>35.06%</b>（P199 35.59%），日降 ~0.53pp —— 分子恒定、分母 +300/日 的算术必然（规则 BH）。</p>
+    <p>default 日结构仍精确：12-07→12-13 <b>七日连续 156/日</b>（148 weixin + 8 双作业凭据）；writer <b>144/日</b>（纯 weixin，连续 49 日精确）。</p>
+  </div>
+
+  <h2><span class="ico">💾</span>3 · 容量与轮转</h2>
+  <table>
+    <thead><tr><th>文件</th><th class="num">字节</th><th class="num">占用</th><th class="num">Δ vs P199</th><th class="num">ETA</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">default/gateway.log</td><td class="num">4,885,185</td><td class="num w">93.178%</td><td class="num">+19,379</td><td class="num"><b>18.46 日</b> → 2027-01-01</td></tr>
+      <tr><td class="mono">default/agent.log</td><td class="num">1,647,625</td><td class="num">31.426%</td><td class="num">+327,914</td><td class="num">10.96 日 → 12-25</td></tr>
+      <tr><td class="mono">default/errors.log</td><td class="num">788,842</td><td class="num">37.615%</td><td class="num">+34,334</td><td class="num">38.11 日</td></tr>
+      <tr><td class="mono">writer/agent.log</td><td class="num">2,883,083</td><td class="num">54.990%</td><td class="num">+294,744</td><td class="num">8.01 日 → 12-22</td></tr>
+      <tr><td class="mono">writer/gateway.log</td><td class="num">3,599,401</td><td class="num">68.653%</td><td class="num">+15,120</td><td class="num">108.7 日</td></tr>
+      <tr><td class="mono">writer/errors.log</td><td class="num">1,000,755</td><td class="num">47.720%</td><td class="num">+15,120</td><td class="num">72.51 日</td></tr>
+      <tr><td class="mono">reviewer/errors.log</td><td class="num">530,173</td><td class="num">25.281%</td><td class="num">+17,253</td><td class="num">90.82 日</td></tr>
+      <tr><td class="mono">reviewer/agent.log</td><td class="num">387,791</td><td class="num">7.397%</td><td class="num">轮转后 25.04 h</td><td class="num">13.06 日（瞬态）</td></tr>
+      <tr><td class="mono">reviewer/gateway.log</td><td class="num">2,827,457</td><td class="num">53.929%</td><td class="num">0</td><td class="num">近冻（mtime 12-11 16:53）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>reviewer agent.log 轮转后首日结构</h3>
+  <div class="grid g3">
+    <div class="card"><div class="lbl">轮转时刻</div><div class="val" style="font-size:19px">12-13 08:02:32</div><div class="note">上期预测 08:00，误差 <b>2.5 分钟</b>（IY 命中）</div></div>
+    <div class="card"><div class="lbl">25.04 h 写入</div><div class="val a">387,791 B</div><div class="note">15,486 B/h ⇒ 371,671 B/日 ⇒ 周期 14.11 日</div></div>
+    <div class="card"><div class="lbl">mem_trim 心跳</div><div class="val v">1,501 行</div><div class="note">74.4% 行 / <b>75.1% 字节</b>（291,547 B）</div></div>
+  </div>
+  <p class="small" style="margin-top:10px">逐小时直方图：其余 22 小时 <b>精确 60 行/h</b>（= mem_trim 1 行/分钟），08h <b>378</b>、09h <b>356</b> 为作业突发。心跳周期 14.11 日与历史 15.33–15.37 日相差 −8%，属轮转后首日瞬态，<b>按 IZ 附(d) 不外推为周期基座</b>。</p>
+
+  <div class="rule">
+    <div class="rh">新规则 JD · 心跳占比须并列「行」与「字节」两个分母</div>
+    <p>本期 mem_trim <b>74.4% 行 / 75.1% 字节</b>，两者差 0.7pp —— 因为心跳行与突发行<em>行长接近</em>。而 HD 记录的 79.5% 是纯行口径。⇒ 报「心跳吞掉 X%」必须写清是行还是字节；<b>在行长分布不均的文件里两者可差数个百分点，不可互推</b>（EK / FY 的口径补强）。</p>
+  </div>
+
+  <h2><span class="ico">🔬</span>4 · 知识摄取</h2>
+
+  <h3>4.1 arXiv —— 可用性与新鲜度必须分列</h3>
+  <table>
+    <thead><tr><th>#</th><th>探针形状</th><th>HTTP</th><th class="num">耗时</th><th class="num">字节</th><th class="num">篇数</th><th>判定</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="mono">3cat + sortBy（摄取形状）</td><td class="num" style="color:var(--good)">200</td><td class="num">0.838 s</td><td class="num">28,348</td><td class="num">10</td><td><span class="tag t-ok">快成功</span></td></tr>
+      <tr><td>2</td><td class="mono">1cat 轻量（无 sortBy）</td><td class="num" style="color:var(--bad)">429</td><td class="num">0.679 s</td><td class="num">—</td><td class="num">0</td><td><span class="tag t-no">快拒</span></td></tr>
+      <tr><td>3</td><td class="mono">1cat + sortBy</td><td class="num" style="color:var(--good)">200</td><td class="num">0.463 s</td><td class="num">14,488</td><td class="num">5</td><td><span class="tag t-ok">快成功</span></td></tr>
+      <tr><td>4</td><td class="mono">day:20261214 区间</td><td class="num" style="color:var(--good)">200</td><td class="num w">10.584 s</td><td class="num">794</td><td class="num b">0</td><td><span class="tag t-mid">慢成功 · 空 feed</span></td></tr>
+      <tr><td>5</td><td class="mono">day:20261213 区间</td><td class="num" style="color:var(--good)">200</td><td class="num b">14.874 s</td><td class="num">794</td><td class="num b">0</td><td><span class="tag t-mid">慢成功 · 空 feed</span></td></tr>
+      <tr><td>6</td><td class="mono">day:20261212 区间</td><td class="num" style="color:var(--bad)">429</td><td class="num">0.689 s</td><td class="num">—</td><td class="num">0</td><td><span class="tag t-no">快拒</span></td></tr>
+      <tr><td>7</td><td class="mono">day:20261211 区间</td><td class="num" style="color:var(--bad)">—</td><td class="num b">25.354 s</td><td class="num">—</td><td class="num">0</td><td><span class="tag t-no">TimeoutError</span></td></tr>
+    </tbody>
+  </table>
+  <p class="small">7 请求 / 约 2 分钟窗口：<b>3 快成功（0.46–0.84 s）· 2 慢成功（10.6、14.9 s）· 1 快拒 429 · 1 超时</b>。同一形状 1.5 秒内一 429 一 200（#2 vs #3 相邻），<b>形状假说第 4 次被自证否定</b>（ID）。</p>
+
+  <div class="alert a-bad">
+    <b>摄取失败 ≠ 源不可用。</b>脚本 <code>REQUEST_TIMEOUT = 15</code>；本窗口实测<b>成功</b>请求耗时上限 <b>14.895 s</b>，只有 0.105 s 余量（0.7%）。失败机制按 CL 三元组判为两类：<b>慢超时</b>（25.35 s）与<b>快拒 429</b>（0.68 s）。「阈值偏低」由推测升级为测量（DE / DF / GE）。
+  </div>
+
+  <div class="rule">
+    <div class="rh">新规则 JA · 慢成功 &gt; 90% 阈值预算 ⇒ 阈值落在分布内部</div>
+    <p>本期慢成功 14.895 s ÷ 15 s = <b>99.3%</b>。此时「超时」与「成功」由 <b>&lt;0.2 s</b> 的抖动决定，单发结果不携带任何源状态信息。<b>可操作：</b>① <code>REQUEST_TIMEOUT</code> 15 → 30；② 重试 ≥3 次并记录 <code>(异常类型, HTTP 码, 耗时)</code>；③ 判「源不可用」必须同时看到同窗口快成功样本 —— 本期快成功 3 次，源健康无疑。</p>
+    <p>与 GE 的分工：GE 说「总耗时 ≥ 阈值 ≠ 必失败」（成功可以更慢）；JA 说「成功逼近阈值时，阈值本身就是噪声源」。两条合起来 ⇒ <b>报告延迟必须给分布，不能给单点。</b></p>
+  </div>
+
+  <h3>4.2 新鲜度：lag 78.10 h 的分解（IZ 应用 + 修订）</h3>
+  <table>
+    <thead><tr><th>量</th><th>值</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>published（最新批）</td><td class="mono">2026-12-10T18:59:59Z</td><td>与 P199 完全相同（未前进）</td></tr>
+      <tr><td>快照 ①</td><td class="mono">2026-12-14T01:02:04Z</td><td>lag <b>78.035 h</b> ⇒ n = 2，残差 <b>2.1 分钟</b></td></tr>
+      <tr><td>快照 ②</td><td class="mono">2026-12-14T01:05:56Z</td><td>lag <b>78.099 h</b> ⇒ n = 2，残差 <b>5.95 分钟</b></td></tr>
+      <tr><td>距公告秒数</td><td class="num">122 s / 356 s</td><td>公告 = 20:00 ET = 01:00Z</td></tr>
+      <tr><td>缺失批</td><td class="num">2</td><td>周五夜 + 周六夜无公告（arXiv 周日→周四 20:00 ET）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="rule">
+    <div class="rh">新规则 JB · 可证伪条件必须先过「相位可执行性」自检</div>
+    <p>P199 写下：「若 12-14（周日 20:00 ET，有公告）仍停 12-10，则 n→2，周末空档解释被推翻」。<b>该条件不可证伪</b>：09:00 CST 作业的快照恒在公告后 2–6 分钟，当批索引必然未及（IF / IJ 推论），所以 published <b>永远</b>停在上一批 —— 无论周末空档假说真假，测试都读出「仍停 12-10」。</p>
+    <p><b>判据：</b>写可证伪条件前先问「检验时刻能否看到被检验量」。看不到 ⇒ 改测<b>可观察代理</b>（如 <code>day:20261213</code> 区间返回篇数 &gt;0），或把复测时刻推到公告 +1 h 之后。<b>与 AI / IX 同族：AI 管表内自洽，IX 管规则被执行，JB 管检验本身能否执行。</b></p>
+  </div>
+
+  <div class="rule">
+    <div class="rh">IZ 修订 ② · 残差判据只在「距公告 ≥1 h」的快照有效</div>
+    <p>同一 published、同一日，间隔 3 分 52 秒的两次快照给出残差 2.1 → 5.95 分钟。残差<b>本身就是索引延迟的时钟</b>，在公告后 1 小时内单调增长、无结构信息。⇒ <code>残差 &lt; 0.05 h 才算结构自洽</code> 的前置条件是「快照距公告 ≥1 h」。</p>
+    <p>另：空 feed 指纹由 IW 的「791 B」修订为 <b>791–794 B（±3 B）</b>，判据核心是<b>0 篇 + 亚千字节</b>，不是字节精确。</p>
+  </div>
+
+  <h3>4.3 Hacker News · Top 10</h3>
+  <table>
+    <thead><tr><th>#</th><th>标题</th><th class="num">分数</th><th class="num">评论</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>First steps on a new server</td><td class="num">390</td><td class="num">190</td></tr>
+      <tr><td>2</td><td>Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release</td><td class="num">335</td><td class="num">151</td></tr>
+      <tr><td>3</td><td>The SØPHIA Android app can spot undercover cop cars using WiFi and Bluetooth</td><td class="num">215</td><td class="num">104</td></tr>
+      <tr><td>4</td><td>Google Fi adds Verizon as a second 5G network</td><td class="num">164</td><td class="num">115</td></tr>
+      <tr><td>5</td><td>Ask HN: What are you working on? (December 2026)</td><td class="num">142</td><td class="num">514</td></tr>
+      <tr><td>6</td><td>Native macOS on OnePlus Pad 2 Pro</td><td class="num">92</td><td class="num">40</td></tr>
+      <tr><td>7</td><td>Ancient DNA shows no sign of modern dog breeds until the Middle Ages</td><td class="num">73</td><td class="num">19</td></tr>
+      <tr><td>8</td><td>Why I Am Leaving Canonical</td><td class="num">66</td><td class="num">12</td></tr>
+      <tr><td>9</td><td>The first week of 23/5 overnight trading</td><td class="num">39</td><td class="num">24</td></tr>
+      <tr><td>10</td><td>MIT CADR Lisp Machine Emulator in the Browser</td><td class="num">4</td><td class="num">1</td></tr>
+    </tbody>
+  </table>
+  <p class="small">与工程实践相关的三条：① <b>「First steps on a new server」390 分</b> —— 服务器初始化清单类内容持续高热，与本系统「网关启动守卫 / 配置校验」主题同源；② <b>MIT CADR Lisp Machine 浏览器模拟器</b> —— 形式化硬件模拟在 Web 端可行，对「轻量可复现环境」有借鉴；③ <b>Ask HN 514 条评论</b> —— 全年最大规模的项目自述线程，可作为「外部需求图谱」的采样源。</p>
+
+  <h2><span class="ico">📈</span>5 · 趋势对比</h2>
+  <table>
+    <thead><tr><th>指标</th><th class="num">P197 · 12-11</th><th class="num">P198 · 12-12</th><th class="num">P199 · 12-13</th><th class="num">P200 · 12-14</th><th>趋势</th></tr></thead>
+    <tbody>
+      <tr><td>现档 ERROR 合计</td><td class="num">19,292</td><td class="num">19,592</td><td class="num">19,892</td><td class="num"><b>20,192</b></td><td><span class="tag t-info">+300/日 恒定</span></td></tr>
+      <tr><td>live / 冻结</td><td class="num">12,212 / 7,080</td><td class="num">12,512 / 7,080</td><td class="num">12,812 / 7,080</td><td class="num">13,112 / 7,080</td><td>冻结份额 36.7%→35.06%</td></tr>
+      <tr><td>零 ERROR 连胜（日）</td><td class="num">4.04</td><td class="num">5.04</td><td class="num">6.04</td><td class="num"><b>7.0427</b></td><td><span class="tag t-ok">线性 +1.00/期</span></td></tr>
+      <tr><td>弱点检出</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td>连续 4 期（均为窗口位移）</td></tr>
+      <tr><td>FUNC / 日</td><td class="num">—</td><td class="num">—</td><td class="num">2.78</td><td class="num">3.20</td><td><span class="tag t-mid">+15.1%</span></td></tr>
+      <tr><td>工具 / 技能</td><td class="num">45 / 81</td><td class="num">45 / 81</td><td class="num">45 / 81</td><td class="num">45 / 81</td><td><span class="tag t-ok">第 54 期全冻</span></td></tr>
+      <tr><td>SKILL.md</td><td class="num">88.25%</td><td class="num">88.25%</td><td class="num">88.25%</td><td class="num">88.317%</td><td>+0.067pp（写入）</td></tr>
+      <tr><td>Memory（chars）</td><td class="num">—</td><td class="num">—</td><td class="num">2,007</td><td class="num">2,088</td><td><span class="tag t-mid">+81 · 94%</span></td></tr>
+      <tr><td>预测精度</td><td class="num">8/8 = 100%</td><td class="num">7/8 = 87.5%</td><td class="num">8/10 = 80.0%</td><td class="num"><b>10/11 = 90.9%</b></td><td><span class="tag t-ok">回升 +10.9pp</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="alert a-info" style="margin-top:16px">
+    <b>长期形态（P110 断裂后第 91 期）：</b>系统已进入「绝对量恒定 + 结构全冻」的双稳态 —— 现档 ERROR 每日 <b>精确 +300</b>（156 + 144，连续 49 日）、四常量第 54 期零变化、唯一变量是<b>观察者写入</b>与<b>容量累积</b>。这不是健康改善，而是<b>故障源未被拆除的稳态</b>：300 条/日全部来自 weixin 凭据断链（148 + 144）与 2 个作业的 provider 凭据。
+  </div>
+
+  <h2><span class="ico">✅</span>6 · 上期预测计分（P199 → P200）</h2>
+  <table>
+    <thead><tr><th>#</th><th>P199 预测</th><th>实测</th><th>判定</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>现档 20,193 ± 1（GX）</td><td class="num">20,192</td><td><span class="tag t-ok">✓ 边界</span></td></tr>
+      <tr><td>2</td><td>reviewer agent.log ∈ [200k, 1.6M]（IN）</td><td class="num">387,791</td><td><span class="tag t-ok">✓</span></td></tr>
+      <tr><td>3</td><td>default gateway.log ∈ [4,884k, 4,887k]（IS/IY）</td><td class="num">4,885,185</td><td><span class="tag t-ok">✓</span></td></tr>
+      <tr><td>4</td><td>writer agent.log ∈ [2,860k, 2,920k]（CM）</td><td class="num">2,883,083</td><td><span class="tag t-ok">✓</span></td></tr>
+      <tr><td>5a</td><td>arXiv ② 仍 12-10（10% 低概率支）</td><td class="mono">12-10T18:59:59Z</td><td><span class="tag t-ok">✓ 低概率支命中</span></td></tr>
+      <tr><td>6</td><td>零 ERROR ≥ 7.04 日（上界 7.0417）</td><td class="num">7.0427</td><td><span class="tag t-ok">✓</span></td></tr>
+      <tr><td>7</td><td>SKILL.md ① [88.25, 89.60]（IU/GC）</td><td class="num">88.317%</td><td><span class="tag t-ok">✓</span></td></tr>
+      <tr><td>8</td><td>Memory ② 替换 +[1, 120]（AC/HZ）</td><td class="num">+81</td><td><span class="tag t-ok">✓</span></td></tr>
+      <tr><td>9</td><td>FUNC ∈ [14, 40]，日率 [2.8, 8.0]（GD）</td><td class="num">16 / 3.20</td><td><span class="tag t-ok">✓</span></td></tr>
+      <tr><td>10</td><td>[MANUAL] 5 项 → 预期全不修（CO/R）</td><td class="num">0/5 修复</td><td><span class="tag t-ok">✓</span></td></tr>
+      <tr><td>11</td><td>reviewer errors.log ∈ [530k, 545k]（IY）</td><td class="num">528,505 → 530,173</td><td><span class="tag t-no">✗</span><span class="tag t-ok">✓</span> <span class="small">相位翻转</span></td></tr>
+    </tbody>
+  </table>
+  <p class="small">计分：<b>10/11 = 90.9%</b>（#11 按规则 E 双标记，不计入分子；若以 09:05 相位读数则 11/11）。精度序列 100 → 87.5 → 80.0 → <b>90.9</b>，n=4，按 AE 不作趋势结论。</p>
+
+  <div class="rule">
+    <div class="rh">新规则 JC · 容量区间下界与快照时刻的「不可判区」</div>
+    <p>#11 的判定在 <b>4 分钟内双向翻转</b>，差值 1,668 B，全部是观察者写入（≈400 B/min）。当「区间下界 − 点估计」小于「观察者写入速率 × 判定时间窗」时，命中与否只反映读数时刻。</p>
+    <p><b>可操作：</b>① 容量类预测必须写死快照时刻（CU 第 2 证）；② 区间端点与点估计的距离须 ≥ <code>观察者速率 × 5 min</code>（本期 ≈2 KB），否则标「不可判」；③ 判分时用<b>同一相位</b>的两次读数中位数，不得挑有利的一次。<b>与 IB（端点 vs 点估计自洽）互补：IB 管端点方向，JC 管端点分辨力。</b></p>
+  </div>
+
+  <h2><span class="ico">🧬</span>7 · 进化建议</h2>
+
+  <h3>P0 —— 唯一「零成本即可闭环」的未修项（第 28 期）</h3>
+  <div class="alert a-bad">
+    <b>① 摄取脚本记录异常类型 + HTTP 码 + 重试 ≥3 次；② <code>REQUEST_TIMEOUT</code> 15 → 30。</b>
+    <span class="small">本期已量化：慢成功 14.895 s = 预算 99.3%；失败分两类（429 快拒 / 25 s 超时）。脚本仍只输出硬编码文案 <span class="mono">Failed to fetch arXiv API</span>，使 20+ 期无法归因。改动 2 行代码，收益是把「不可归因」变成「可判 HTTP 层 / 进程层」。</span>
+  </div>
+
+  <h3>P1 —— 检测器模式库（第 5 类盲区，连续多期）</h3>
+  <ul>
+    <li>补 <span class="mono">Tool .* returned error</span> 模式，并把 FUNC 判定下沉到 <span class="mono">"error"</span> 字段内容（排除 <span class="mono">pending_approval</span>）。<b>本期收益：灵敏度 0/16 → 16/16。</b></li>
+    <li>补 <span class="mono">Error code: 5\d\d</span> / <span class="mono">Job '.*' failed</span> / <span class="mono">Streaming failed before delivery</span>。</li>
+  </ul>
+
+  <h3>P2 —— 配置层（不改代码即可消除 73% 日志量）</h3>
+  <ul>
+    <li><span class="mono">approvals.mode: 'auto'</span> 非法值 → 改 <span class="mono">manual</span>。本期 365 条（73.0% 尾窗），机制为「每次工具调用各产生一条回退告警」。</li>
+    <li><span class="mono">web.extract_backend</span> 未设 → ddgs 不支持抽取，第 <b>91 日</b>零例外，本期 7 条。消息自带修复指引，属最高优先级。</li>
+    <li>superpowers 插件 3 份 <span class="mono">.claude-plugin / .codex-plugin / .cursor-plugin</span> 解析失败各 10 条 —— 删除或修正 JSON 即可清零。</li>
+  </ul>
+
+  <h3>P3 —— 报告项（跨 profile，规则 R：本 profile 无写权限）</h3>
+  <ul>
+    <li><b>weixin 凭据断链</b>（default 148 + writer 144 = 292 条/日，占系统 ERROR 97.3%）：需人工重新扫码，已持续 90 日。</li>
+    <li><b>default 两作业 provider 凭据</b>（<span class="mono">us-stock-daily</span> / <span class="mono">每日 AI 热点推送</span>，8 条/日，<span class="mono">account parse exception</span>）。</li>
+    <li><b>SessionDB API</b>（<span class="mono">list_sessions</span> 缺失）⇒ self_scan 的 sessions 段恒为 0，能力图谱缺 1/6 维度。</li>
+  </ul>
+
+  <h3>P4 —— 本期立项的新动作</h3>
+  <ul>
+    <li><b>JB 落地：</b>把所有涉及 arXiv 的可证伪条件改为「公告 +1 h 后复测」或「<span class="mono">day:D</span> 区间篇数 &gt; 0」，并在写入预测表时标注<b>相位可执行性</b>一列。</li>
+    <li><b>JA 落地：</b>预测表新增「阈值余量」列，凡外部请求类预测，先算 <code>实测慢成功 ÷ 阈值</code>，&gt;0.9 即把该项降为「不可判」。</li>
+  </ul>
+
+  <h2><span class="ico">🔮</span>8 · P201 预测（每项标规则 ID）</h2>
+  <table>
+    <thead><tr><th>#</th><th>预测</th><th>依据</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>现档 20,492 ± 1</td><td>GX（+300 = 156 + 144，完整日）</td></tr>
+      <tr><td>2</td><td>零 ERROR ≥ 8.04 日（上界 8.042 日 @09:05）</td><td>IG / AQ</td></tr>
+      <tr><td>3</td><td>四常量第 55 期仍全冻（45 / 81 / 88.317% 或归档后下行 / 7,080）</td><td>BH / BI</td></tr>
+      <tr><td>4</td><td>SKILL.md ① 无写入 [88.25, 88.45] ② 归档 1 期 [87.5, 88.25]</td><td>GC / IU（先声明是否归档）</td></tr>
+      <tr><td>5</td><td>arXiv：① published 前进至 12-13（索引在 01:00Z 后 1 h 内追上，<b>70%</b>）② 仍停 12-10 且 <span class="mono">day:12-13</span> 篇数 &gt; 0（20%，索引延迟 &gt;1 h）③ 仍停且区间 0 篇（10%，真缺批）</td><td>IZ / IF / <b>JB</b>（相位可执行）</td></tr>
+      <tr><td>6</td><td>摄取脚本仍失败或成功 1 次，<b>不预测单发</b>；若成功则耗时 &gt; 5 s</td><td>GR / JA</td></tr>
+      <tr><td>7</td><td>FUNC ∈ [12, 36]（5 日窗），日率 [2.4, 7.2]；弱点 0 且灵敏度 0</td><td>GD / AZ / IC</td></tr>
+      <tr><td>8</td><td>reviewer agent.log ∈ [700k, 1.5M]（轮转后 2 日）；errors.log ∈ [540k, 552k]</td><td>IN / IY</td></tr>
+      <tr><td>9</td><td>default gateway.log ∈ [4,904k, 4,906k]；ETA 18.0 ± 1.0 日</td><td>IS / IY</td></tr>
+      <tr><td>10</td><td>[MANUAL] 上列 P0–P3 共 6 项 → 预期 0 项修复</td><td>CO / R / F</td></tr>
+      <tr><td>11</td><td>Memory 基数 2,088：① {2,088} ② 替换 +[1, 112]（余量仅 112，<b>替换式</b>）③ 收缩 [−200, −1]</td><td>AC / HZ / 余量约束</td></tr>
+    </tbody>
+  </table>
+  <p class="small"><b>本期新规则清单：</b>JA（慢成功 &gt;90% 预算 ⇒ 阈值落在分布内部）· JB（可证伪条件须过相位可执行性自检）· JC（容量区间不可判区 = 观察者速率 × 判定窗）· JD（心跳占比须并列行/字节分母）· 附：IZ 修订②（残差判据仅适用于距公告 ≥1 h）· IW 修订（空 feed 指纹 791–794 B）。</p>
+
+  <footer>
+    <span>🧬 Self-Evolution Brief · P200 · 2026-12-14 09:05 CST</span>
+    <span>数据源：self_scan.py · weakness_scan.py · knowledge_ingest.py · 7-profile 枚举 · arXiv 双相位探针</span>
+  </footer>
+</div>
+</body>
+</html>
